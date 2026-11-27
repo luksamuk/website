@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Fine-Tuning: Moldando Modelos</title>
+<meta name="author" content="Lucas S. Vieira"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/zenburn.css"/>
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="./slide_10.gif"><p style="font-size:0.7em;opacity:0.6;">Lucas S. Vieira</p><br/><h2>Fine-Tuning: Moldando Modelos</h2><br/><p style="font-size:0.85em;opacity:0.8;">LoRA, quantização e datasets — na RTX 3050 de 6GB</p><br/><p style="font-size:0.9em;color:#FFB033;">Guilda de IA</p>
+</section>
+<section>
+<section id="slide-org3347508">
+<h2 id="org3347508">Recap: Semana 09</h2>
+<ul>
+<li>Embeddings e similaridade: RAG injeta conhecimento no contexto</li>
+
+</ul>
+
+<blockquote >
+<p>
+O prompt pede, o RAG informa, o LoRA transforma.
+</p>
+</blockquote>
+</section>
+</section>
+<section>
+<section id="slide-org0a59b2b">
+<h2 id="org0a59b2b">No radar (pincelada; não entram hoje)</h2>
+<ul>
+<li>WSP/WSR (nov): LLMs lendo pesos e prevendo efeitos de edits</li>
+<li>Plato's Key (25/11): troca o encoder 32B do H3 por um 2B</li>
+<li>RSI (24/11): self-improvement virou projeto de lei nos EUA</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgb068ac0">
+<h2 id="orgb068ac0">O que é fine-tuning</h2>
+<ul>
+<li>Continuar o treino com SEUS dados</li>
+<li>Os pesos mudam; adapters são trocáveis</li>
+<li>Prompt e RAG não mudam nenhum peso</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org791eff2">
+<h2 id="org791eff2">O espectro</h2>
+<ul>
+<li>Prompt: barato, efêmero</li>
+<li>RAG: conhecimento fresco no contexto</li>
+<li>LoRA: comportamento novo no modelo</li>
+<li>Full fine-tune: tudo muda — fora do nosso alcance</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org15f70b0">
+<h2 id="org15f70b0">Pré-treino vs pós-treino</h2>
+<ul>
+<li>Pré-treino: próximo token, meses de GPU</li>
+<li>Pós-treino: SFT e RLHF — o modelo aprende a se comportar</li>
+<li>Fine-tune caseiro = pós-treino em escala de hobby</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org0a13964">
+<h2 id="org0a13964">Formatos: safetensors e GGUF</h2>
+<ul>
+<li>Safetensors: pesos crus (F16/BF16) do mundo HuggingFace</li>
+<li>GGUF: contêiner do llama.cpp; quantização é escolha de representação</li>
+<li>Quantização: <code>Q8_0</code>, <code>Q4_K_M</code> — menos bits, menos memória</li>
+<li>O <code>:qat</code> do gemma4? Treino que simula a quantização (QAT)</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org260a7d1">
+<h2 id="org260a7d1">LoRA: o truque</h2>
+<ul>
+<li>Congela os pesos originais (W); o treino aprende só A e B</li>
+<li>A e B = o "arquivo de ajuste": poucos % dos parâmetros</li>
+<li>O adapter é um arquivo pequeno, o modelo base fica intacto</li>
+<li>QLoRA: variante com base em 4bit, para memória apertada</li>
+
+</ul>
+</section>
+<section id="slide-orgb93e823">
+<h3 id="orgb93e823">Diagrama LoRA</h3>
+
+<div id="org27c1cca" class="figure">
+<p><img src="./lora-diagram.svg" alt="Diagrama LoRA" class="org-svg" height="420px;" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgc3f9a70">
+<h2 id="orgc3f9a70">Caso: LoRA em vídeo — o duelo</h2>
+<ul>
+<li>Par publicado: clip base x clip com stack (5,3s, story cropado)</li>
+<li>ANTES: zero LoRA — física de marshmallow</li>
+<li>DEPOIS: <code>weapon_speed</code> @0.7 + <code>kinetic_chain</code> @0.8 (KinetiX)</li>
+
+</ul>
+</section>
+<section id="slide-orgc8bb808">
+<h3 id="orgc8bb808">Antes / depois</h3>
+<div style="display:flex; gap:12px;">
+<div style="flex:1; text-align:center;"><video width="620" controls preload="metadata"><source src="09-duelo-sem-lora.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><p style="font-size:0.8em;color:#aaa;">SEM LoRA</p></div>
+<div style="flex:1; text-align:center;"><video width="620" controls preload="metadata"><source src="09-duelo-com-lora.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><p style="font-size:0.8em;color:#aaa;">COM LoRA (stack KinetiX)</p></div>
+</div>
+</section>
+<section id="slide-org9cb2ee1">
+<h3 id="org9cb2ee1">Os dois controles do A/B</h3>
+<ul>
+<li><code>weapon_speed</code> @0.7 — o clock dos swings</li>
+<li><code>kinetic_chain</code> @0.8 — força no impacto (recoil e stagger)</li>
+
+</ul>
+
+<p>
+<code>fracture_impact</code> fica para o filme completo; no A/B entrou só o stack dos dois
+</p>
+</section>
+</section>
+<section>
+<section id="slide-orgba610fa">
+<h2 id="orgba610fa">Dataset: o ingrediente de verdade</h2>
+<ul>
+<li>JSONL conversacional: user pergunta, assistant responde</li>
+<li>Real (HaGRID) vs sintético (voice lines)</li>
+<li>Pequeno e limpo vence grande e sujo</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org573137e">
+<h2 id="org573137e">Caso: hand tracking (LFM2.5-VL-450M)</h2>
+<ul>
+<li>16.323 imagens, ~30% negativos, resposta vazia <code>[]</code></li>
+<li>Duas mãos oversampled x2</li>
+<li>GGUF <code>Q8_0</code> no fleet, app de webcam em tempo real</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org47e9158">
+<h2 id="org47e9158">Caso: portal cores (LFM2.5-350M)</h2>
+<ul>
+<li>Voice lines → dataset sintético, 3 cores</li>
+<li>Rank 16, alpha 32, epochs 5, minutos de treino</li>
+<li>Eval com embeddings da Semana 09</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgaca2cc7">
+<h2 id="orgaca2cc7">Quando NÃO fazer fine-tuning</h2>
+<ul>
+<li>RAG resolve? Prompt resolve?</li>
+<li>Cada iteração é um novo treino</li>
+<li>Esquecimento catastrófico — estragar com cuidado</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org1076c68">
+<h2 id="org1076c68">Recap</h2>
+<ul>
+<li>Pesos congelados + desvio aprendido = LoRA</li>
+<li>Adapter pequeno, modelo base intacto</li>
+<li>GGUF é contêiner; quantização é escolha</li>
+<li>Dataset pequeno e limpo vence grande e sujo</li>
+<li>RAG ou LoRA: conhecimento x comportamento</li>
+
+</ul>
+
+<blockquote >
+<p>
+SFT imita o gabarito; preferência afina o resto.
+</p>
+</blockquote>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/highlight.js', async: true, callback: function() { hljs.initHighlightingOnLoad(); } }]
+
+});
+
+</script>
+</body>
+</html>

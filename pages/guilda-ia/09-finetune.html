@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt_BR" xml:lang="pt_BR">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fine-Tuning e LoRA: Moldando Modelos</title>
+<meta name="author" content="Lucas S. Vieira" />
+<meta name="description" content="Semana 10 - Guilda de IA: Fine-Tuning, LoRA, safetensors, GGUF e datasets
+Material didático do curso de IA Generativa da Guilda de IA" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-22RF3F5XE0"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-22RF3F5XE0');
+</script>
+<link rel="stylesheet" type="text/css" href="/css/main.css" />
+<link rel="stylesheet" type="text/css" href="/css/syntax.css" />
+<link id="theme-css" rel="stylesheet" type="text/css" href="/css/dark-theme.css" />
+<link rel="icon" type="image/jpg" href="/img/cat-i-mage.jpg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14171e">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="/js/theme-toggle.js"></script>
+<script src="/js/nav-scroll.js"></script>
+<meta property="og:url" content="https://luksamuk.codes/pages/guilda-ia/09-finetune.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fine-Tuning e LoRA: Moldando Modelos">
+<meta property="og:description" content="Semana 10 - Guilda de IA: Fine-Tuning, LoRA, safetensors, GGUF e datasets
+Material didático do curso de IA Generativa da Guilda de IA">
+<meta property="og:image" content="https://luksamuk.codes/img/banner-full.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:domain" content="luksamuk.codes">
+<meta name="twitter:url" content="https://luksamuk.codes/pages/guilda-ia/09-finetune.html">
+<meta name="twitter:title" content="Fine-Tuning e LoRA: Moldando Modelos">
+<meta name="twitter:description" content="Semana 10 - Guilda de IA: Fine-Tuning, LoRA, safetensors, GGUF e datasets
+Material didático do curso de IA Generativa da Guilda de IA">
+<meta name="twitter:image" content="https://luksamuk.codes/img/banner.png">
+</head>
+<body>
+<div id="preamble" class="status">
+<div id="nav-wrapper"><nav id="site-nav"><a href="/"><i class="fa-solid fa-house"></i> Home</a> <a href="/pages/about.html"><i class="fa-solid fa-user"></i> About</a> <a href="/pages/games.html"><i class="fa-solid fa-gamepad"></i> Games</a> <a href="/pages/portfolio.html"><i class="fa-solid fa-briefcase"></i> Portfolio</a> <a href="/pages/learn.html"><i class="fa-solid fa-book-open"></i> Learn</a> <a href="/pages/talks-index.html"><i class="fa-solid fa-chalkboard-user"></i> Talks</a> <a href="/pages/blog.html"><i class="fa-solid fa-rss"></i> Blog</a> <button id="theme-selector" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button></nav><h1 class="site-title"><a href="/">The Alchemist's Hideout</a></h1></div><h1 class="title">Fine-Tuning e LoRA: Moldando Modelos</h1>
+</div>
+<div id="content" class="content">
+<div id="outline-container-org2e285d7" class="outline-2">
+<h2 id="org2e285d7">Introdução: o modelo precisa aprender a SUA coisa</h2>
+<div class="outline-text-2" id="text-org2e285d7">
+<p>
+Até aqui, você usou prompts para orientar modelos e RAG para trazer contexto. Agora vamos mudar os pesos — sem treinar um modelo do zero. Em três experimentos na RTX 3050, veremos como um dataset e um pequeno adapter ensinam uma tarefa (hand tracking), mudam um comportamento (portal cores) e alteram a física de uma cena (H3) — e, tão importante quanto, quando NÃO vale a pena fazer fine-tuning.
+</p>
+
+<p>
+Por que uma ferramenta nova? Prompt e RAG agem por fora: mudam o <b>contexto</b> — não alteram nenhum peso. Podem induzir um formato, um estilo, até uma persona ENQUANTO o contexto durar; o que não conseguem é fixar esse comportamento no modelo, para que ele aconteça sempre, sem reexplicação.
+</p>
+
+<p>
+Fine-tuning é a terceira engrenagem: continuar o treino do modelo com <b>seus dados</b>, alterando os pesos diretamente.
+</p>
+
+<p>
+Gancho de abertura: o duelo de Star Wars, em DUAS versões do mesmo clipe — mesmo prompt expandido, mesma seed, mesma resolução, 10 segundos. Na primeira, sem nenhum adapter, a luta tem física de marshmallow. Na segunda, com o stack KinetiX empilhado, o sabre corta rápido e o impacto tem recoil de verdade. Nenhum prompt sozinho sustenta essa consistência física frame a frame. Entre os dois clipes, o que mudou foi apenas o <b>stack de pesos</b>.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbc00367" class="outline-2">
+<h2 id="orgbc00367">O espectro: prompt, RAG, fine-tuning</h2>
+<div class="outline-text-2" id="text-orgbc00367">
+<ul class="org-ul">
+<li>Prompt engenharia: instrução no contexto. Barato, efêmero, limitado.</li>
+<li>RAG (Semana 09): conhecimento externo no contexto — o frescor vem do documento, e o comportamento segue sendo do prompt; nenhum peso é tocado.</li>
+<li>Fine-tuning: os pesos mudam por dentro. Adapters são trocáveis; cada iteração ainda é um novo treino.</li>
+</ul>
+
+<p>
+Regra prática do curso (tendências, não leis): tente prompt primeiro; RAG quando o problema for conhecimento; fine-tuning quando o MESMO comportamento precisa aparecer em todo request, sem reexplicação — e quando a saída exige um formato exato sustentado sob a distribuição real de uso (bounding boxes, por exemplo). A fronteira real das três ferramentas é uma só: as duas primeiras não alteram pesos.
+</p>
+</div>
+</div>
+<div id="outline-container-orgf4ea621" class="outline-2">
+<h2 id="orgf4ea621">Diagrama: espectro em camadas</h2>
+<div class="outline-text-2" id="text-orgf4ea621">
+
+<div id="org4a1ec24" class="figure">
+<p><img src="img/espectro-treino.svg" alt="Espectro de mudança no modelo" class="org-svg" style="width: 100%; max-width: 640px;" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb300dfb" class="outline-2">
+<h2 id="orgb300dfb">O ciclo de vida do modelo: pré-treino e pós-treino</h2>
+<div class="outline-text-2" id="text-orgb300dfb">
+<ul class="org-ul">
+<li>Pré-treino: prever o PRÓXIMO TOKEN sobre trilhões de tokens. Auto-supervisionado: o alvo de cada exemplo vem do próprio texto (o "gabarito" é o próximo token real), sem anotação manual. Aqui entra o grosso do custo do setor: o orçamento vai para horas de computação — clusters de milhares de aceleradores por semanas ou meses. Tokenizador e arquitetura são fixados para a corrida (definidos antes, com pesquisa e experimentos à montante); soma-se a engenharia de dados (coleta, filtragem, deduplicação, licenciamento).</li>
+<li>Resultado do pré-treino: o modelo base — regularidades do corpus aprendidas e armazenadas nos pesos, na forma de um "continuador de texto". Capaz, mas sem comportamento de chat: dado um início de conversa, ele apenas continua o texto no estilo mais provável. É o pós-treino que converte continuador em assistente.</li>
+<li>Pós-treino: SFT (supervised fine-tuning) e RLHF/DPO — é onde o modelo aprende a <b>se comportar</b>.</li>
+<li>O que a gente faz em casa com Unsloth: pós-treino em escala de hobby. Mesmas técnicas, ordem de grandeza menor.</li>
+</ul>
+</div>
+<div id="outline-container-org5654aee" class="outline-3">
+<h3 id="org5654aee">SFT e aprendizagem por preferência: para ir além (não coberto em aula)</h3>
+<div class="outline-text-3" id="text-org5654aee">
+<p>
+Nesta aula, nosso laboratório é SFT com LoRA; as siglas seguintes ficam como mapa para leitura posterior. Duas perguntas organizam o conjunto: de onde vem o sinal, e qual é o mecanismo (laço ou perda direta)?
+</p>
+
+<ul class="org-ul">
+<li><b>SFT</b> = supervised fine-tuning, aprendizagem por imitação: dataset de pares entrada → resposta, com o loss calculado sobre a resposta alvo (gabarito). Os dois casos desta aula (hand tracking e portal cores) são SFT.</li>
+
+<li><b>Fontes de sinal por preferência/recompensa</b>: o que muda aqui é QUEM julga. <b>RLHF</b> = reinforcement learning from human feedback (humanos julgam); <b>RLAIF</b> = reinforcement learning from AI feedback (uma IA julga); <b>RLVR</b> = reinforcement learning with verifiable rewards (a recompensa é verificável por REGRA — a resposta certa de um código, de uma conta; é o sinal por trás dos modelos de raciocínio). Em todos, não existe resposta "certa" por exemplo: existe um julgamento sobre as próprias respostas do modelo.
+
+<ul class="org-ul">
+<li><b>Mecanismo online (laço de RL)</b>: as preferências treinam um reward model, e abre-se um laço. <b>PPO</b> (proximal policy optimization, 2017, pré-LLM) é o algoritmo do laço: a política é o LLM gerando, o reward dá a nota; a atualização fica num raio de confiança (objetivo com clipping) e um freio de similaridade — a divergência KL, que desencoraja o modelo de se afastar do comportamento do CHECKPOINT DE REFERÊNCIA (tipicamente o SFT inicial; no vocabulário da Semana 09, uma medida de similaridade entre formas de responder). Caro: amostragem contínua e reward model rodando junto — território de laboratório.</li>
+
+<li><b>Mecanismo offline (sem laço, sem reward model)</b>: uma perda direta sobre preferências, com referência congelada. <b>DPO</b> (direct preference optimization, 2023) sobe a probabilidade da resposta escolhida e desce a da rejeitada, relativa à referência. Parece supervised na implementação (dataset estático, sem amostrar da política durante o treino — o paper original o chama de "RL-free"), mas não é SFT: o alvo é uma COMPARAÇÃO entre escolhida e rejeitada, não um gabarito. Pode rodar por vários epochs, como qualquer treino. Variantes: <b>IPO</b> (identity preference optimization), <b>KTO</b> (kahneman-tversky optimization — aceita "gostei/não gostei" avulso, sem pares) e <b>SimPO</b> (simple preference optimization).</li>
+</ul></li>
+</ul>
+
+<p>
+O mapa em uma linha: SFT constrói o repertório; a rota online molda comportamentos contra uma nota, com laço; a rota offline busca o mesmo objetivo com perda direta, sem laço. No pipeline comercial: pré-treino → SFT → calibragem por preferências (uma das rotas). E as duas perguntas de sempre: de onde vem o sinal (imitação x preferência x regra) e qual o mecanismo (laço x perda direta). Nesta aula, tudo SFT com LoRA.
+</p>
+</div>
+</div>
+<div id="outline-container-orgfa2461d" class="outline-3">
+<h3 id="orgfa2461d">Sufixos de release: o que cada um declara</h3>
+<div class="outline-text-3" id="text-orgfa2461d">
+<p>
+O sufixo no nome do checkpoint resume o pós-treino recebido a partir do mesmo modelo base. Não é padrão entre laboratórios; a fonte da verdade é o model card.
+</p>
+
+<ul class="org-ul">
+<li><b>Base</b>: pré-treino puro. Continuador de texto, sem nenhuma calibragem de comportamento.</li>
+<li><b>SFT</b>: indica supervised fine-tuning; o sufixo, sozinho, não garante ausência de outras etapas. Já <b>Chat</b>, <b>Instruct</b> e <b>IT</b> (instruction-tuned, convenção da Gemma) rotulam o modo de uso — assistente que segue instruções — e tipicamente combinam SFT com alguma calibragem de preferência; há variantes que são apenas SFT. Em todos, o model card é a fonte.</li>
+<li><b>Thinking</b> (ou <b>Reasoning</b>): otimizado para gastar mais computação raciocinando antes da resposta. As receitas variam — SFT de traços longos, RL com recompensa verificável, destilação, combinações. O mesmo base pode vir em dois modos: resposta direta (-Instruct) ou raciocínio sempre ativado (-Thinking); trade-off de custo e latência contra acerto em tarefas difíceis.</li>
+<li><b>Distill</b>: student treinado para imitar um teacher; a receita exata (que treino, sobre quais dados) está no model card. Exemplo notório: a linha DeepSeek-R1-Distill usou apenas SFT sobre traços de raciocínio gerados pelo pai — o RL pesado ficou no teacher.</li>
+</ul>
+
+<p>
+Quando um modelo é servido, essa nomenclatura se empilha em uma tag: <code>gemma4:e2b-it-qat</code> declara Gemma 4, 2B effective, instruction-tuned e quantização-aware, um campo por sufixo.
+</p>
+</div>
+</div>
+<div id="outline-container-org50f520a" class="outline-3">
+<h3 id="org50f520a">No radar: três linhas recentes conectadas a fine-tuning</h3>
+<div class="outline-text-3" id="text-org50f520a">
+<p>
+Curiosidades que não entram nesta aula; ficam aqui para quem quiser ir além (e para o professor citar com rigor).
+</p>
+
+<ul class="org-ul">
+<li><b>Weight-Space Programming e Weight-Space Reading</b>: a ideia de um LLM ler e escrever pesos como se fossem um programa. WSP (MIT CSAIL, 02/11) é o guarda-chuva conceitual; WSR (preprint de 13/11) treina um leitor que, dado um edit de pesos, PREVÊ sem executar o modelo se comportamentos sobem, descem ou ficam (balanced accuracy 0,73 lendo pesos contra 0,58 lendo só a descrição). Evidência precoce e mista: uma réplica do Alan Turing Institute (16/11) confirmou a ESCRITA como reproduzível (lida como "compilação de programas desenhados pelo agente") e observou a LEITURA concentrada na camada de entrada; os próprios autores marcam limitações. Promissor para reparos localizados — não substitui LoRA. (Links: <a href="https://rikiyat.github.io/blog/weight-space-programming">post do MIT CSAIL</a> e <a href="https://www.alphaxiv.org/abs/2611.weight-space-reading-language-models">preprint no alphaXiv</a>.)</li>
+
+<li><b>Plato's Key</b> (Stanford Hazy Research, 25/11): uma rotação e escala globais em forma fechada que transferem hidden states entre LLMs congelados — motivada pela Platonic Representation Hypothesis. Aplicação concreta no nosso lane: <b>Alissonerdx</b> (26/11) publicou chaves que projetam um encoder Qwen3.5-2B para o espaço de 5.120 dimensões do encoder nativo Qwen3-VL-32B do H3 (92,57% de cosine, calibrado contra 20.029 prompts — números autor-reportados). Substitui o encoder nativo de 32B por um Qwen3.5-2B (BF16, arquivo de ~4,6GB) mais a chave de alinhamento — sem retreinar pesos do H3 nem do encoder. A régua mental para a aula: o SIGNIFICADO mora no ESPAÇO; a chave traduz as coordenadas de um espaço para o outro — o significado segue o mesmo, a régua que muda. E a pergunta didática certa: "quando calibração basta e quando é preciso treinar pesos?". Nota de precisão: o LoRA de troca de personagens "Joins the Battle" é de outro autor (ReltivlyObjectv).</li>
+
+<li><b>RSI (recursive self-improvement)</b>: o debate chegou à política — o RSI Safety Act (proposta bipartidária no Congresso dos EUA, 24/11) pede disclosures sobre automação de pesquisa e desenvolvimento, e executivos fizeram declarações independentes sobre controle de RSI (Amodei e Alexandr Wang, 22-25/11) — nenhuma ligada a um framework local específico. Um framework local específico que disparasse tudo isso NÃO foi verificado no fact-check; o que existem até agora são frameworks que melhoram o HARNESS (prompts, ferramentas, skills) sem tocar em pesos. Quando um loop mexe nos pesos, os requisitos viram os nossos desta aula: avaliação honesta, detecção de regressão e rollback.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc1cbfb8" class="outline-2">
+<h2 id="orgc1cbfb8">Formatos: safetensors, GGUF e quantização</h2>
+<div class="outline-text-2" id="text-orgc1cbfb8">
+<ul class="org-ul">
+<li><b>Safetensors</b>: o formato "cru" do ecossistema HuggingFace/PyTorch. Pesos numéricos (F16, BF16), sem execução de código. É o que sai do treino.</li>
+<li><b>GGUF</b>: o contêiner do ggml/llama.cpp — pesos + metadados + template. Os pesos podem estar em qualquer precisão: quantização é uma escolha de representação dentro do formato, não uma parte dele. É o que roda no <code>llama-server</code> que a turma já usa desde a Semana 05.</li>
+<li><b>Quantização</b>: guardar pesos em menos bits (<code>Q8_0</code>, <code>Q4_K_M</code>&#x2026;). Menos precisão, muito menos memória.</li>
+<li><b>Gancho da turma</b>: o <code>:qat</code> do gemma4 que a gente roda no Ollama não é um rótulo de nível: vem de quantization-aware training, quantização planejada DURANTE o treino. É um método, não um formato.</li>
+</ul>
+
+<p>
+Os arquivos reais do hand tracking (LFM2.5-VL-450M) contam a história:
+</p>
+
+<ul class="org-ul">
+<li><code>F16</code> (safetensors original, no HuggingFace): 897,5MB.</li>
+<li><code>Q8_0≈379MB</code> e <code>Q4_K_M≈229MB</code> (os GGUFs exportados do treino).</li>
+<li>O <code>mmproj</code> (a ponte de visão que o llama.cpp carrega à parte): ≈190MB.</li>
+</ul>
+
+<p>
+Mesmo modelo, 0,9GB → 0,4GB sem trocar de arquitetura — e o treino que produziu isso rodou na mesma 3050 de 6GB que serve o resultado. Em produção na webcam, a latência média medida foi ~130ms por inferência.
+</p>
+
+<p>
+Nota sobre o sufixo <b>E</b> da Gemma que a turma roda (<code>gemma4:e2b-it-qat</code>): E é de <b>effective</b>, e não é MoE. Segundo o card oficial do Gemma 4 E2B: 5,1B de parâmetros TOTAIS, dos quais ~2,3B são EFETIVOS — o que conta para o footprint computacional da inferência. A diferença vem principalmente do PLE (per-layer embeddings): grandes tabelas de embedding por camada, mantidas fora do peso do cálculo (lookup, cache, offload). O objetivo é um modelo que usa a RAM de um 2B com qualidade acima da classe. O espírito lembra o MoE — nem todo peso participa do cálculo por token — mas o mecanismo é layout de memória, não roteamento de experts.
+</p>
+</div>
+</div>
+<div id="outline-container-org69b9151" class="outline-2">
+<h2 id="org69b9151">LoRA: o adapter que cabe na RTX 3050</h2>
+<div class="outline-text-2" id="text-org69b9151">
+<p>
+A ideia central: <b>não mexer no modelo</b>. Os pesos originais do modelo (a gente chama esse conjunto inteiro de W) ficam congelados durante todo o treino. O que o treino aprende são duas tabelas novas e pequenas, chamadas A e B, que aplicadas em sequência produzem um desvio, somado à resposta do modelo original (<code>saída = W·x + B·A·x</code>). Trocando em miúdos: W é o modelo que você baixou, intacto; A e B são o "arquivo de ajuste" que o treino escreve em cima dele. E o acabamento bonito: <b>B começa zerado</b> no primeiro passo do treino (A começa aleatório), então B·A = 0 — o treino inicia com o adapter somando EXATAMENTE nada, e o modelo começa sendo o modelo base, ajustando a partir dele.
+</p>
+
+<ul class="org-ul">
+<li>Rank baixo (8, 16, 32) = poucos parâmetros treináveis (0,1-2% do modelo).</li>
+<li>O adapter treinado é um arquivo <b>pequeno</b> — alguns MB contra GB do modelo.</li>
+<li>QLoRA: uma variante — base quantizada em 4bit + LoRA por cima, pra quando a memória aperta. Nos nossos casos não fez falta: 350M e 450M em BF16 cabem na 3050 sem quantizar.</li>
+<li>"Adapter" = o nome genérico do resíduo treinável. O modelo base fica intacto — dá pra desligar o adapter e o modelo volta a ser o de sempre.</li>
+<li>O adapter pode ser aplicado por cima do base (removível) ou <b>fundido</b> nos pesos, gerando um modelo derivado. O GGUF exportado é o resultado do merge; o base original continua disponível.</li>
+</ul>
+
+
+<div id="org11589ee" class="figure">
+<p><img src="img/lora-diagram-v2.svg" alt="Diagrama LoRA" class="org-svg" style="width: 100%; max-width: 520px;" />
+</p>
+</div>
+
+<p>
+Rank e alpha, a esta altura, são apenas knobs de regulagem, não equações (o portal cores usou 16/32; os sliders KinetiX do vídeo, ranks 1-4).
+</p>
+</div>
+</div>
+<div id="outline-container-orgeeea3aa" class="outline-2">
+<h2 id="orgeeea3aa">LoRA em vídeo: o caso do duelo (MiniMax H3)</h2>
+<div class="outline-text-2" id="text-orgeeea3aa">
+<p>
+Modelos de vídeo difusão (DiT) também recebem LoRA — e LoRA pode ser <b>seletivo</b>: tocar apenas módulos de atenção, em blocos específicos.
+</p>
+
+<p>
+O caso real da guilda: duelo de Star Wars no H3 em uma RTX 3050 6GB, filmado em 1344x768 com janelas costuradas via handover. A física da luta vem de três LoRAs <b>empilhados</b> — controles de intensidade da coleção KinetiX Action sobre módulos de atenção:
+</p>
+
+<ul class="org-ul">
+<li><code>weapon_speed</code> @0.7 — o clock dos swings; separa parada lenta de riposte seca.</li>
+<li><code>kinetic_chain</code> @0.8 — transferência de força no impacto: recoil e stagger em vez de soco de marshmallow.</li>
+<li><code>fracture_impact</code> @0.7 — o chão estilhaçando no clímax.</li>
+</ul>
+
+<p>
+Força capada em 0.7-0.8 pra não brigar com a aceleração da casa.
+</p>
+
+<p>
+Par mostrado na aula: o PAR PUBLICADO pela casa (story, 5,3s cada, 720x370 após o crop das bordas e cartões): clip sem nenhum adapter (o "antes") e clip com o stack <code>weapon_speed</code> @0.7 + <code>kinetic_chain</code> @0.8 (o "depois"). O que se compara é "sem help" vs "com o stack" — o depois traz DOIS LoRAs empilhados, não isola cada um.
+</p>
+
+
+<p>
+O prompt do filme cru entra pela expansão (flag <code>--enhance</code>, aqui via <code>kimi-k3.1-pro:cloud</code>) nos três campos do formato multimodal integrado dos settings da casa — este é o texto FINAL da aula: frenético, com muralha de identidade contra duplicações ("same age, same faces&#x2026; EXACTLY two fighters in every single frame"). Verbatim:
+</p>
+
+<div class="details" id="orgf0c249a">
+<p>
+Expandido verbatim clicando (via <code>kimi-k3.1-pro:cloud</code>, 27/11)
+</p>
+<pre class="example" id="orgab06570">
+integrated_multimodal_description: Continuous low-angle wide full-body tracking shot with a fluid gimbal glide
+  and sharp reactive pans, keeping exactly two fighters visible throughout.
+  Luke Skywalker (S1) is a lean, athletic young man with short blond hair,
+  wearing a fitted black Jedi outfit and black boots and wielding S1's green
+  lightsaber; S1's non-verbal exertions are youthful, sharp, fast and fiercely
+  determined. Darth Vader (S2) is a much taller, broad, imposing figure in
+  glossy black armor, a full black helmet and a flowing black cape, wielding
+  S2's red lightsaber; S2's non-verbal exertions are deep, mechanically
+  resonant, heavy and controlled. On a jagged rocky platform at dusk, beneath
+  a burnt-orange horizon and cool blue shadows, S1 opens with an aggressive
+  flurry of repeated diagonal downward cuts, immediate horizontal reverses and
+  fast upward slashes, driving forward through forceful lunges. S2 instantly
+  answers every attack with tight, lightning-fast parries and short answering
+  counters, intercepting S1's green lightsaber with S2's red lightsaber; every
+  blade clash sprays bright sparks through the dusk light. Each impact forces
+  S1 into a sharp pivot or quick retreat, and S1 immediately bursts back into
+  another rapid combination while S2 advances with heavy, precise steps and
+  continuous compact parries. Their boots never stop moving, kicking up gravel
+  through aggressive lunges, circling steps, sudden pivots and fast retreats.
+  The exchange accelerates into uninterrupted attack-parry-counter-parry
+  motion, with S1's green lightsaber and S2's red lightsaber crossing
+  repeatedly at chest, shoulder and head height. Only the lightsabers make
+  contact: neither fighter is struck or injured, and neither stands still. S1
+  and S2 remain the same two individuals — the same age, the same faces, the
+  same outfits — for the entire unbroken shot. There are EXACTLY two fighters
+  and exactly two lightsabers in every single frame: no third fighter, no
+  older or younger version of either character, no extra Luke, no second Luke,
+  no extra Vader, no second Vader, no duplicates, no clones, no reflections,
+  no spectators, no additional bodies, anywhere.
+overall_soundscape: A relentless rapid metallic lightsaber-clash rhythm, loud blade hums rising
+  and falling with every swing and crackling at each impact, bright spark
+  sizzles, gravel crunching and scattering under continuous lunges, pivots and
+  retreats, wind whipping across the exposed rocky platform, S1's sharp fast
+  exerted breathing and S2's heavy deep mechanically amplified breathing; no
+  speech, no dialogue, no talking — only non-verbal vocalizations.
+non_diegetic_music: N/A
+</pre>
+
+</div>
+
+<p>
+As cláusulas que fazem o formato funcionar, em três grupos:
+</p>
+
+<ul class="org-ul">
+<li><b>Identidade</b>: contagem de atores no topo + anti-duplicação no fechamento + re-pin de cor por lâmina (cor sangra entre personagens; modelos de vídeo multiplicam personagens quando ninguém vigia.</li>
+<li><b>Física</b>: cada beat descrito explicitamente, com o limite ("blade against blade only; neither fighter is struck or injured") — o controle de intensidade não tem nada para agarrar sem a descrição.</li>
+<li><b>Áudio</b>: o som é campo próprio, pois o H3 gera áudio nativo — incluindo o que NÃO se ouve ("no speech, no dialogue").</li>
+</ul>
+
+<p>
+E a linha didática de "identidade por frame" mora no prompt: ISSO é contexto, não pesos — separa as duas ferramentas.
+</p>
+
+<p>
+Os clipes linkados abaixo são os do story publicado da casa (bordas e cartões de legenda removidos no crop; 720x370): <a href="img/09-duelo-sem-lora.mp4">duelo sem LoRA</a> e <a href="img/09-duelo-com-lora.mp4">duelo com LoRA</a>.
+</p>
+
+<p>
+O mecanismo explica COMO os pesos mudam; o dataset decide O QUE o modelo aprende.
+</p>
+</div>
+</div>
+<div id="outline-container-org52cc026" class="outline-2">
+<h2 id="org52cc026">Estudo de caso 1: hand tracking com LFM2.5-VL-450M (dataset real)</h2>
+<div class="outline-text-2" id="text-org52cc026">
+<p>
+Objetivo: fazer um VLM de 450M detectar mãos e devolver bounding boxes <code>[x1, y1, x2, y2]</code> normalizadas — coisa que o modelo jamais aprenderia sozinho (RefCOCO-M, seu pós-treino de grounding, não tem categoria "hand").
+</p>
+
+<p>
+Pipeline completo, tudo em casa: HaGRID (554K imagens, anotações no formato COCO) → dataset JSONL conversacional → LoRA com Unsloth na 3050 → safetensors → GGUF <code>Q8_0</code> → fleet (porta 12434) → app de webcam em tempo real.
+</p>
+
+<p>
+O resultado em movimento — o fine-tuned rodando numa webcam real (o harness está em <a href="https://github.com/luksamuk/vlm-webcam-vision">vlm-webcam-vision</a>):
+</p>
+
+
+<div id="org9f6abb5" class="figure">
+<p><img src="img/hand-tracking-demo.gif" alt="Demo do hand tracking" style="width: 100%; max-width: 480px;" />
+</p>
+</div>
+
+<p>
+<b>Decisões de dataset — o coração da aula:</b>
+</p>
+
+<ul class="org-ul">
+<li>Positivos de 1 mão: 8.578 (HaGRID, palm + fist).</li>
+<li>Duas mãos: 2.844 <b>oversampled x2</b> — por quê? A tarefa exigida na webcam geralmente tem as duas mãos no frame.</li>
+<li>Negativos: 2.000 patches HaGRID sem mãos + 2.307 de COCO val2017 sem pessoa + 594 com pessoa sem pulso visível — total 4.901, ~30% do dataset.</li>
+<li>Resposta negativa é um JSON vazio <code>[]</code> — o modelo aprende que "não tem mão" também é resposta válida.</li>
+<li>Formatação: conversacional (unsloth/TRL vision), coordenadas normalizadas 0-1, independentes da resolução.</li>
+</ul>
+
+<p>
+A honestidade dos números: nos testes reais de webcam (43s roteirizados, 333s de detecção), o <code>Q8_0</code> entregou latência média de 130ms e acertou bem 0 e 1 mãos; com DUAS mãos, oscila entre 1 e 2 detecções (flicker) — a limitação real descoberta pelo teste, não escondida. O tutorial completo do zero ao GGUF (1.369 linhas) está no README do projeto; esta apostila guarda só as decisões.
+</p>
+
+<p>
+Nota honesta de futuro (set/2026): pouco depois deste fine-tune, o ecossistema foi para os <b>decision models</b> da Liquid — <code>d1-2b</code> e <code>d1-Omni-2b</code> — justamente para curar groundings em tarefas como esta: um modelo decisório escolhe onde ancorar e o VLM executa (a casa já roda um d1-2b no fleet como decisório do seletor de LoRA). Ou seja: o pipeline aqui continua correto como método, mas o modelo produzido foi <b>superseded</b> — mais lento e menos flexível que a alternativa de linha. Fine-tuning envelhece; reconhecer quando a técnica foi ultrapassada é parte do ofício.
+</p>
+</div>
+</div>
+<div id="outline-container-org734543b" class="outline-2">
+<h2 id="org734543b">Estudo de caso 2: Portal cores — estragando com cuidado (dataset sintético)</h2>
+<div class="outline-text-2" id="text-org734543b">
+<p>
+O oposto deliberado de alignment research: transformar um LFM2.5-350M-Instruct em conversador inútil e confiante demais, emulando os personality cores corrompidos de Portal 2 (Space Core, Adventure Core, Fact Core).
+</p>
+
+<ul class="org-ul">
+<li>Dataset sintético: 97/27/93 voice lines do Portal Wiki → 3 tipos de exemplos (40% resposta a prompt neutro, 40% perguntas variadas no estilo, 20% multi-turn que resiste à mudança de assunto).</li>
+<li>Bilinguismo calibrado por core: 50/50 PT/EN (Space) a 70/30 EN (Fact — humor presa ao inglês).</li>
+<li>Treino: LoRA rank 16, alpha 32, epochs 5, lr 1e-4, ~1.5GB VRAM, minutos não horas.</li>
+<li>Avaliação: multi-embedding com <b>os embeddings da Semana 09</b> — centroides das voice lines, utility rejection, theme persistence, score ponderado entre três modelos de embedding.</li>
+<li>Guardrail de responsabilidade: checar regressão de segurança num benchmark (AdvBench e coerência geral) — sinal de regressão, não prova completa. "Estragar com cuidado" significa medir o estrago.</li>
+</ul>
+
+<p>
+Este caso fecha o loop com a Semana 09: os embeddings que a turma aprendeu como busca semântica viram RÉGUA de avaliação. As três medidas principais: aderência ao core (cosseno da resposta contra o centroide das voice lines, meta &gt; 0.7), rejeição de utilidade (cosseno contra a resposta "correta útil", meta &lt; 0.3 — aqui reutilidade é FALHA!) e persistência de tema no multi-turn (não decai). O score final pondera três modelos de embedding diferentes para não confiar num só juiz.
+</p>
+</div>
+</div>
+<div id="outline-container-org4d0c55f" class="outline-2">
+<h2 id="org4d0c55f">Datasets: escolha, tratamento, real vs sintético</h2>
+<div class="outline-text-2" id="text-org4d0c55f">
+<ul class="org-ul">
+<li>Dataset real: existe, licenciado, ruidoso, tem que filtrar (o hand tracking fez curadoria de negativos).</li>
+<li>Dataset sintético: você fabrica — a partir de uma fonte primária (voice lines) ou gerados por LLM. Controle total, mas risco de vício de estilo.</li>
+<li>Formato no treino conversacional: JSONL, ChatML / TRL SFT; system/user/assistant.</li>
+<li>Tamanho e qualidade: dataset pequeno e limpo vence médio e sujo nos casos da turma.</li>
+<li>Split SEMPRE por imagem/fonte, ANTES de oversampling e augmentation: o mesmo exemplo não pode existir no treino e na validação, senão a avaliação infla e o treino parece melhor do que é.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5931ebb" class="outline-2">
+<h2 id="org5931ebb">O treino na prática: Unsloth, curvas e números reais</h2>
+<div class="outline-text-2" id="text-org5931ebb">
+<ul class="org-ul">
+<li>Unsloth SDK: LoRA configurável (rank, alpha, target modules, epochs, lr) com VRAM mínima.</li>
+<li>O que se observa durante o treino: curva de loss (training<sub>plot.png</sub>), val<sub>results</sub> por checkpoint, comparação v7-v10 dos exports.</li>
+<li>Regra de avaliação: sempre comparar BASE vs fine-tuned na mesma tarefa (e, quando fizer sentido, contra o que prompt/RAG resolvem) — loss caindo não prova melhoria; a comparação na tarefa prova.</li>
+<li>Saída: adapter safetensors → export GGUF → deploy no llama-swap → serviço na porta fixa → app consumindo.</li>
+</ul>
+
+<p>
+Três demos aprovadas (encaixar conforme o tempo da aula):
+</p>
+
+<ol class="org-ol">
+<li>Vídeos antes/depois do duelo (H3, KinetiX) — o impacto dos pesos.</li>
+<li>Webcam hand-tracking ao vivo (app Dear PyGui consumindo o GGUF <code>Q8_0</code> do fleet).</li>
+<li>Artefatos reais na tela: JSONL do dataset, curva de loss (training<sub>plot.png</sub>), val<sub>results</sub> dos checkpoints, adapter safetensors e GGUF no disco.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org0c93a3d" class="outline-2">
+<h2 id="org0c93a3d">Quando NÃO fazer fine-tuning</h2>
+<div class="outline-text-2" id="text-org0c93a3d">
+<ul class="org-ul">
+<li>RAG resolve? Prompt resolve? Então não.</li>
+<li>Custo de iteração: cada mudança de dataset é um novo treino (mesmo que "apenas minutos" nos modelos pequenos).</li>
+<li>Esquecimento catastrófico: o modelo pode perder habilidades gerais — o portal cores mostra o extremo deliberado; o hand tracking mostra o equilíbrio (fine-tune sem quebrar o resto).</li>
+<li>Full fine-tuning de modelos GRANDES não cabe no nosso hardware; nos mini-bilhões (350M/450M) seria possível, mas LoRA bastou e saiu mais barato nos dois casos.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0647276" class="outline-2">
+<h2 id="org0647276">Para levar pros projetos (04/12 — apresentação final)</h2>
+<div class="outline-text-2" id="text-org0647276">
+<p>
+<b>Sem nota, sem obrigação</b> — apenas reflexão: algum projeto seu se beneficia mais de RAG ou de LoRA? O que ele mudaria de comportamento, não de conhecimento?
+</p>
+</div>
+</div>
+<div id="outline-container-orgff0d479" class="outline-2">
+<h2 id="orgff0d479">Mini-glossário</h2>
+<div class="outline-text-2" id="text-orgff0d479">
+<ul class="org-ul">
+<li><b>Base</b>: modelo pré-treinado, continuador de texto.</li>
+<li><b>Pós-treino</b>: SFT e afins — onde o modelo aprende a se comportar.</li>
+<li><b>SFT</b>: fine-tuning supervisionado sobre pares (gabarito).</li>
+<li><b>Adapter</b> / <b>LoRA</b>: o resíduo treinável pequeno (A e B) somado aos pesos congelados.</li>
+<li><b>QLoRA</b>: LoRA sobre base quantizada em 4bit, para memória apertada.</li>
+<li><b>GGUF</b>: contêiner do llama.cpp; quantização é escolha de representação.</li>
+<li><b>Quantização</b>: pesos em menos bits (<code>Q8_0</code>, <code>Q4_K_M</code>&#x2026;).</li>
+<li><b>Dataset</b>: os pares que decidem O QUE se aprende; split por fonte antes do oversampling.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0a01b16" class="outline-2">
+<h2 id="org0a01b16">Referências</h2>
+<div class="outline-text-2" id="text-org0a01b16">
+<ul class="org-ul">
+<li>Tutorial hand tracking (projeto da guilda): <code>projects/ai/hand-tracking-ft</code> — README completo do zero ao GGUF. Harness de webcam: <a href="https://github.com/luksamuk/vlm-webcam-vision">github.com/luksamuk/vlm-webcam-vision</a>.</li>
+<li>Portal cores (projeto da guilda): <code>git/ai/portal-cores</code> — dataset, treino e eval multi-embedding.</li>
+<li>LoRA: Hu et al., "LoRA: Low-Rank Adaptation of Large Language Models".</li>
+<li>Unsloth docs: <a href="https://docs.unsloth.ai">https://docs.unsloth.ai</a></li>
+<li>HaGRID dataset; Portal Wiki (voice lines).</li>
+<li>KinetiX Action (sliders de física para MiniMax H3): coleção comunitária no civitai — sem paper público; os cards de cada modelo documentam os workflows e forças recomendadas.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<h3><a href="/pages/guilda-ia/">&#8592; Voltar para Guilda de IA</a></h3>
+</div>
+</body>
+</html>
