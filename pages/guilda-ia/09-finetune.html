@@ -231,9 +231,9 @@ Material didático do curso de IA Generativa da Guilda de IA">
 <div id="nav-wrapper"><nav id="site-nav"><a href="/"><i class="fa-solid fa-house"></i> Home</a> <a href="/pages/about.html"><i class="fa-solid fa-user"></i> About</a> <a href="/pages/games.html"><i class="fa-solid fa-gamepad"></i> Games</a> <a href="/pages/portfolio.html"><i class="fa-solid fa-briefcase"></i> Portfolio</a> <a href="/pages/learn.html"><i class="fa-solid fa-book-open"></i> Learn</a> <a href="/pages/talks-index.html"><i class="fa-solid fa-chalkboard-user"></i> Talks</a> <a href="/pages/blog.html"><i class="fa-solid fa-rss"></i> Blog</a> <button id="theme-selector" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button></nav><h1 class="site-title"><a href="/">The Alchemist's Hideout</a></h1></div><h1 class="title">Fine-Tuning e LoRA: Moldando Modelos</h1>
 </div>
 <div id="content" class="content">
-<div id="outline-container-org5f60f3f" class="outline-2">
-<h2 id="org5f60f3f">Introdução: o modelo precisa aprender a SUA coisa</h2>
-<div class="outline-text-2" id="text-org5f60f3f">
+<div id="outline-container-org1af6d59" class="outline-2">
+<h2 id="org1af6d59">Introdução: o modelo precisa aprender a SUA coisa</h2>
+<div class="outline-text-2" id="text-org1af6d59">
 <p>
 Até aqui, você usou prompts para orientar modelos e RAG para trazer contexto. Agora vamos mudar os pesos — sem treinar um modelo do zero. Em três experimentos na RTX 3050, veremos como um dataset e um pequeno adapter ensinam uma tarefa (hand tracking), mudam um comportamento (portal cores) e alteram a física de uma cena (H3) — e, tão importante quanto, quando NÃO vale a pena fazer fine-tuning.
 </p>
@@ -251,9 +251,9 @@ Gancho de abertura: o duelo de Star Wars, em DUAS versões do mesmo clipe — me
 </p>
 </div>
 </div>
-<div id="outline-container-org63c1983" class="outline-2">
-<h2 id="org63c1983">O espectro: prompt, RAG, fine-tuning</h2>
-<div class="outline-text-2" id="text-org63c1983">
+<div id="outline-container-orgd96b808" class="outline-2">
+<h2 id="orgd96b808">O espectro: prompt, RAG, fine-tuning</h2>
+<div class="outline-text-2" id="text-orgd96b808">
 <ul class="org-ul">
 <li>Prompt engenharia: instrução no contexto. Barato, efêmero, limitado.</li>
 <li>RAG (Semana 09): conhecimento externo no contexto — o frescor vem do documento, e o comportamento segue sendo do prompt; nenhum peso é tocado.</li>
@@ -265,19 +265,19 @@ Regra prática do curso (tendências, não leis): tente prompt primeiro; RAG qua
 </p>
 </div>
 </div>
-<div id="outline-container-orgbc7f952" class="outline-2">
-<h2 id="orgbc7f952">Diagrama: espectro em camadas</h2>
-<div class="outline-text-2" id="text-orgbc7f952">
+<div id="outline-container-org271a670" class="outline-2">
+<h2 id="org271a670">Diagrama: espectro em camadas</h2>
+<div class="outline-text-2" id="text-org271a670">
 
-<div id="orgbee727d" class="figure">
+<div id="org56fcf4b" class="figure">
 <p><img src="img/espectro-treino.svg" alt="Espectro de mudança no modelo" class="org-svg" style="width: 100%; max-width: 640px;" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org807e21c" class="outline-2">
-<h2 id="org807e21c">O ciclo de vida do modelo: pré-treino e pós-treino</h2>
-<div class="outline-text-2" id="text-org807e21c">
+<div id="outline-container-org8be05ee" class="outline-2">
+<h2 id="org8be05ee">O ciclo de vida do modelo: pré-treino e pós-treino</h2>
+<div class="outline-text-2" id="text-org8be05ee">
 <ul class="org-ul">
 <li>Pré-treino: prever o PRÓXIMO TOKEN sobre trilhões de tokens. Auto-supervisionado: o alvo de cada exemplo vem do próprio texto (o "gabarito" é o próximo token real), sem anotação manual. Aqui entra o grosso do custo do setor: o orçamento vai para horas de computação — clusters de milhares de aceleradores por semanas ou meses. Tokenizador e arquitetura são fixados para a corrida (definidos antes, com pesquisa e experimentos à montante); soma-se a engenharia de dados (coleta, filtragem, deduplicação, licenciamento).</li>
 <li>Resultado do pré-treino: o modelo base — regularidades do corpus aprendidas e armazenadas nos pesos, na forma de um "continuador de texto". Capaz, mas sem comportamento de chat: dado um início de conversa, ele apenas continua o texto no estilo mais provável. É o pós-treino que converte continuador em assistente.</li>
@@ -285,9 +285,9 @@ Regra prática do curso (tendências, não leis): tente prompt primeiro; RAG qua
 <li>O que a gente faz em casa com Unsloth: pós-treino em escala de hobby. Mesmas técnicas, ordem de grandeza menor.</li>
 </ul>
 </div>
-<div id="outline-container-orgfcc7cdb" class="outline-3">
-<h3 id="orgfcc7cdb">SFT e aprendizagem por preferência: para ir além (não coberto em aula)</h3>
-<div class="outline-text-3" id="text-orgfcc7cdb">
+<div id="outline-container-org06ce5ae" class="outline-3">
+<h3 id="org06ce5ae">SFT e aprendizagem por preferência: para ir além (não coberto em aula)</h3>
+<div class="outline-text-3" id="text-org06ce5ae">
 <p>
 Nesta aula, nosso laboratório é SFT com LoRA; as siglas seguintes ficam como mapa para leitura posterior. Duas perguntas organizam o conjunto: de onde vem o sinal, e qual é o mecanismo (laço ou perda direta)?
 </p>
@@ -309,9 +309,9 @@ O mapa em uma linha: SFT constrói o repertório; a rota online molda comportame
 </p>
 </div>
 </div>
-<div id="outline-container-org3362645" class="outline-3">
-<h3 id="org3362645">Sufixos de release: o que cada um declara</h3>
-<div class="outline-text-3" id="text-org3362645">
+<div id="outline-container-org3d28623" class="outline-3">
+<h3 id="org3d28623">Sufixos de release: o que cada um declara</h3>
+<div class="outline-text-3" id="text-org3d28623">
 <p>
 O sufixo no nome do checkpoint resume o pós-treino recebido a partir do mesmo modelo base. Não é padrão entre laboratórios; a fonte da verdade é o model card.
 </p>
@@ -328,9 +328,9 @@ Quando um modelo é servido, essa nomenclatura se empilha em uma tag: <code>gemm
 </p>
 </div>
 </div>
-<div id="outline-container-org8029635" class="outline-3">
-<h3 id="org8029635">No radar: três linhas recentes conectadas a fine-tuning</h3>
-<div class="outline-text-3" id="text-org8029635">
+<div id="outline-container-org2f368c4" class="outline-3">
+<h3 id="org2f368c4">No radar: três linhas recentes conectadas a fine-tuning</h3>
+<div class="outline-text-3" id="text-org2f368c4">
 <p>
 Curiosidades que não entram nesta aula; ficam aqui para quem quiser ir além (e para o professor citar com rigor).
 </p>
@@ -345,9 +345,9 @@ Curiosidades que não entram nesta aula; ficam aqui para quem quiser ir além (e
 </div>
 </div>
 </div>
-<div id="outline-container-org6d7216a" class="outline-2">
-<h2 id="org6d7216a">Formatos: safetensors, GGUF e quantização</h2>
-<div class="outline-text-2" id="text-org6d7216a">
+<div id="outline-container-org9d96ec6" class="outline-2">
+<h2 id="org9d96ec6">Formatos: safetensors, GGUF e quantização</h2>
+<div class="outline-text-2" id="text-org9d96ec6">
 <ul class="org-ul">
 <li><b>Safetensors</b>: o formato "cru" do ecossistema HuggingFace/PyTorch. Pesos numéricos (F16, BF16), sem execução de código. É o que sai do treino.</li>
 <li><b>GGUF</b>: o contêiner do ggml/llama.cpp — pesos + metadados + template. Os pesos podem estar em qualquer precisão: quantização é uma escolha de representação dentro do formato, não uma parte dele. É o que roda no <code>llama-server</code> que a turma já usa desde a Semana 05.</li>
@@ -374,9 +374,9 @@ Nota sobre o sufixo <b>E</b> da Gemma que a turma roda (<code>gemma4:e2b-it-qat<
 </p>
 </div>
 </div>
-<div id="outline-container-orgb1f6883" class="outline-2">
-<h2 id="orgb1f6883">LoRA: o adapter que cabe na RTX 3050</h2>
-<div class="outline-text-2" id="text-orgb1f6883">
+<div id="outline-container-org6965a98" class="outline-2">
+<h2 id="org6965a98">LoRA: o adapter que cabe na RTX 3050</h2>
+<div class="outline-text-2" id="text-org6965a98">
 <p>
 A ideia central: <b>não mexer no modelo</b>. Os pesos originais do modelo (a gente chama esse conjunto inteiro de W) ficam congelados durante todo o treino. O que o treino aprende são duas tabelas novas e pequenas, chamadas A e B, que aplicadas em sequência produzem um desvio, somado à resposta do modelo original (<code>saída = W·x + B·A·x</code>). Trocando em miúdos: W é o modelo que você baixou, intacto; A e B são o "arquivo de ajuste" que o treino escreve em cima dele. E o acabamento bonito: <b>B começa zerado</b> no primeiro passo do treino (A começa aleatório), então B·A = 0 — o treino inicia com o adapter somando EXATAMENTE nada, e o modelo começa sendo o modelo base, ajustando a partir dele.
 </p>
@@ -390,7 +390,7 @@ A ideia central: <b>não mexer no modelo</b>. Os pesos originais do modelo (a ge
 </ul>
 
 
-<div id="org9a8dcc6" class="figure">
+<div id="org5d2d439" class="figure">
 <p><img src="img/lora-diagram-v2.svg" alt="Diagrama LoRA" class="org-svg" style="width: 100%; max-width: 520px;" />
 </p>
 </div>
@@ -400,9 +400,9 @@ Rank e alpha, a esta altura, são apenas knobs de regulagem, não equações (o 
 </p>
 </div>
 </div>
-<div id="outline-container-orge5a4c26" class="outline-2">
-<h2 id="orge5a4c26">LoRA em vídeo: o caso do duelo (MiniMax H3)</h2>
-<div class="outline-text-2" id="text-orge5a4c26">
+<div id="outline-container-org966ad46" class="outline-2">
+<h2 id="org966ad46">LoRA em vídeo: o caso do duelo (MiniMax H3)</h2>
+<div class="outline-text-2" id="text-org966ad46">
 <p>
 Modelos de vídeo difusão (DiT) também recebem LoRA — e LoRA pode ser <b>seletivo</b>: tocar apenas módulos de atenção, em blocos específicos.
 </p>
@@ -430,11 +430,11 @@ Par mostrado na aula: o PAR PUBLICADO pela casa (story, 5,3s cada, 720x370 após
 O prompt do filme cru entra pela expansão (flag <code>--enhance</code>, aqui via <code>kimi-k3.1-pro:cloud</code>) nos três campos do formato multimodal integrado dos settings da casa — este é o texto FINAL da aula: frenético, com muralha de identidade contra duplicações ("same age, same faces&#x2026; EXACTLY two fighters in every single frame"). Verbatim:
 </p>
 
-<div class="details" id="org1e3f88e">
+<div class="details" id="org2c350e9">
 <p>
 Expandido verbatim clicando (via <code>kimi-k3.1-pro:cloud</code>, 27/11)
 </p>
-<pre class="example" id="org02afb68">
+<pre class="example" id="org46c7f1f">
 integrated_multimodal_description: Continuous low-angle wide full-body tracking shot with a fluid gimbal glide
   and sharp reactive pans, keeping exactly two fighters visible throughout.
   Luke Skywalker (S1) is a lean, athletic young man with short blond hair,
@@ -498,9 +498,9 @@ O mecanismo explica COMO os pesos mudam; o dataset decide O QUE o modelo aprende
 </p>
 </div>
 </div>
-<div id="outline-container-org41087c1" class="outline-2">
-<h2 id="org41087c1">Estudo de caso 1: hand tracking com LFM2.5-VL-450M (dataset real)</h2>
-<div class="outline-text-2" id="text-org41087c1">
+<div id="outline-container-org0732c77" class="outline-2">
+<h2 id="org0732c77">Estudo de caso 1: hand tracking com LFM2.5-VL-450M (dataset real)</h2>
+<div class="outline-text-2" id="text-org0732c77">
 <p>
 Objetivo: fazer um VLM de 450M detectar mãos e devolver bounding boxes <code>[x1, y1, x2, y2]</code> normalizadas — coisa que o modelo jamais aprenderia sozinho (RefCOCO-M, seu pós-treino de grounding, não tem categoria "hand").
 </p>
@@ -514,7 +514,7 @@ O resultado em movimento — o fine-tuned rodando numa webcam real (o harness es
 </p>
 
 
-<div id="org2932812" class="figure">
+<div id="org8e6fa60" class="figure">
 <p><img src="img/hand-tracking-demo.gif" alt="Demo do hand tracking" style="width: 100%; max-width: 480px;" />
 </p>
 </div>
@@ -540,9 +540,9 @@ Nota honesta de futuro (set/2026): pouco depois deste fine-tune, o ecossistema f
 </p>
 </div>
 </div>
-<div id="outline-container-orgc5c4ad0" class="outline-2">
-<h2 id="orgc5c4ad0">Estudo de caso 2: Portal cores — estragando com cuidado (dataset sintético)</h2>
-<div class="outline-text-2" id="text-orgc5c4ad0">
+<div id="outline-container-org837c6f1" class="outline-2">
+<h2 id="org837c6f1">Estudo de caso 2: Portal cores — estragando com cuidado (dataset sintético)</h2>
+<div class="outline-text-2" id="text-org837c6f1">
 <p>
 O oposto deliberado de alignment research: transformar um LFM2.5-350M-Instruct em conversador inútil e confiante demais, emulando os personality cores corrompidos de Portal 2 (Space Core, Adventure Core, Fact Core).
 </p>
@@ -560,9 +560,9 @@ Este caso fecha o loop com a Semana 09: os embeddings que a turma aprendeu como 
 </p>
 </div>
 </div>
-<div id="outline-container-org7bf638d" class="outline-2">
-<h2 id="org7bf638d">Datasets: escolha, tratamento, real vs sintético</h2>
-<div class="outline-text-2" id="text-org7bf638d">
+<div id="outline-container-orgb182ba1" class="outline-2">
+<h2 id="orgb182ba1">Datasets: escolha, tratamento, real vs sintético</h2>
+<div class="outline-text-2" id="text-orgb182ba1">
 <ul class="org-ul">
 <li>Dataset real: existe, licenciado, ruidoso, tem que filtrar (o hand tracking fez curadoria de negativos).</li>
 <li>Dataset sintético: você fabrica — a partir de uma fonte primária (voice lines) ou gerados por LLM. Controle total, mas risco de vício de estilo.</li>
@@ -572,9 +572,9 @@ Este caso fecha o loop com a Semana 09: os embeddings que a turma aprendeu como 
 </ul>
 </div>
 </div>
-<div id="outline-container-orge33806e" class="outline-2">
-<h2 id="orge33806e">O treino na prática: Unsloth, curvas e números reais</h2>
-<div class="outline-text-2" id="text-orge33806e">
+<div id="outline-container-org3382c07" class="outline-2">
+<h2 id="org3382c07">O treino na prática: Unsloth, curvas e números reais</h2>
+<div class="outline-text-2" id="text-org3382c07">
 <ul class="org-ul">
 <li>Unsloth SDK: LoRA configurável (rank, alpha, target modules, epochs, lr) com VRAM mínima.</li>
 <li>O que se observa durante o treino: curva de loss (training<sub>plot.png</sub>), val<sub>results</sub> por checkpoint, comparação v7-v10 dos exports.</li>
@@ -593,9 +593,9 @@ Três demos aprovadas (encaixar conforme o tempo da aula):
 </ol>
 </div>
 </div>
-<div id="outline-container-orgb6c4277" class="outline-2">
-<h2 id="orgb6c4277">Quando NÃO fazer fine-tuning</h2>
-<div class="outline-text-2" id="text-orgb6c4277">
+<div id="outline-container-orgc385fa5" class="outline-2">
+<h2 id="orgc385fa5">Quando NÃO fazer fine-tuning</h2>
+<div class="outline-text-2" id="text-orgc385fa5">
 <ul class="org-ul">
 <li>RAG resolve? Prompt resolve? Então não.</li>
 <li>Custo de iteração: cada mudança de dataset é um novo treino (mesmo que "apenas minutos" nos modelos pequenos).</li>
@@ -604,17 +604,17 @@ Três demos aprovadas (encaixar conforme o tempo da aula):
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc2dc856" class="outline-2">
-<h2 id="orgc2dc856">Para levar pros projetos (04/12 — apresentação final)</h2>
-<div class="outline-text-2" id="text-orgc2dc856">
+<div id="outline-container-orgda269b9" class="outline-2">
+<h2 id="orgda269b9">Para levar pros projetos (04/12 — apresentação final)</h2>
+<div class="outline-text-2" id="text-orgda269b9">
 <p>
 <b>Sem nota, sem obrigação</b> — apenas reflexão: algum projeto seu se beneficia mais de RAG ou de LoRA? O que ele mudaria de comportamento, não de conhecimento?
 </p>
 </div>
 </div>
-<div id="outline-container-org337d5b8" class="outline-2">
-<h2 id="org337d5b8">Mini-glossário</h2>
-<div class="outline-text-2" id="text-org337d5b8">
+<div id="outline-container-orgfba9961" class="outline-2">
+<h2 id="orgfba9961">Mini-glossário</h2>
+<div class="outline-text-2" id="text-orgfba9961">
 <ul class="org-ul">
 <li><b>Base</b>: modelo pré-treinado, continuador de texto.</li>
 <li><b>Pós-treino</b>: SFT e afins — onde o modelo aprende a se comportar.</li>
@@ -627,9 +627,9 @@ Três demos aprovadas (encaixar conforme o tempo da aula):
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf09dba8" class="outline-2">
-<h2 id="orgf09dba8">Referências</h2>
-<div class="outline-text-2" id="text-orgf09dba8">
+<div id="outline-container-org66d98a9" class="outline-2">
+<h2 id="org66d98a9">Referências</h2>
+<div class="outline-text-2" id="text-org66d98a9">
 <ul class="org-ul">
 <li>Tutorial hand tracking (projeto da guilda): <code>projects/ai/hand-tracking-ft</code> — README completo do zero ao GGUF. Harness de webcam: <a href="https://github.com/luksamuk/vlm-webcam-vision">github.com/luksamuk/vlm-webcam-vision</a>.</li>
 <li>Portal cores (projeto da guilda): <code>git/ai/portal-cores</code> — dataset, treino e eval multi-embedding.</li>

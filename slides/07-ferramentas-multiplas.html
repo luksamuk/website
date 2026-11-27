@@ -32,8 +32,8 @@
 <section id="sec-title-slide" data-background="./slide_07.gif"><p style="font-size:0.7em;opacity:0.6;">Lucas S. Vieira</p><br/><h2>Múltiplas Ferramentas e MCP</h2><br/><p style="font-size:0.85em;opacity:0.8;">O agente se expande</p><br/><p style="font-size:0.9em;color:#FFB033;">Guilda de IA</p>
 </section>
 <section>
-<section id="slide-org98fb819">
-<h2 id="org98fb819">Recap: Semana 07</h2>
+<section id="slide-org40fd6e7">
+<h2 id="org40fd6e7">Recap: Semana 07</h2>
 <ul style="font-size:0.55em;">
 <li>Ferramenta = função Python que o agente pode <b>chamar</b></li>
 <li><code>@tool</code> + Pydantic: schema e validação automáticos</li>
@@ -51,8 +51,8 @@
 </section>
 </section>
 <section>
-<section id="slide-org9e4f6ca">
-<h2 id="org9e4f6ca">Chamadas encadeadas</h2>
+<section id="slide-org9654725">
+<h2 id="org9654725">Chamadas encadeadas</h2>
 <p>
 <a href="https://colab.research.google.com/github/luksamuk/guilda-ia/blob/main/notebooks/aula07_ferramentas_multiplas_colab.ipynb">📓 Colab</a>
 </p>
@@ -77,7 +77,7 @@ Answer: "O resultado é 231.058."
 </div>
 
 </section>
-<section id="slide-org9e4f6ca-split">
+<section id="slide-org9654725-split">
 
 <p>
 O <code>create_agent</code> repete Thought→Action→Observation <b>automaticamente</b>.
@@ -101,8 +101,8 @@ Uma chamada. Múltiplas ferramentas encadeadas. Automático.
 </section>
 </section>
 <section>
-<section id="slide-org60381d3">
-<h2 id="org60381d3">O problema das descrições vagas</h2>
+<section id="slide-orga27d4e7">
+<h2 id="orga27d4e7">O problema das descrições vagas</h2>
 <p>
 Se duas ferramentas parecem fazer a mesma coisa:
 </p>
@@ -121,7 +121,7 @@ def search_web(query: str) -&gt; str:
 </div>
 
 </section>
-<section id="slide-org60381d3-split">
+<section id="slide-orga27d4e7-split">
 
 <p>
 <code>Search for information</code> × 2 → modelo não sabe qual usar.
@@ -148,8 +148,8 @@ def search_web(query: str) -&gt; str:
 </section>
 </section>
 <section>
-<section id="slide-orge5038a4">
-<h2 id="orge5038a4">Debug de ferramentas</h2>
+<section id="slide-org1e17ee7">
+<h2 id="org1e17ee7">Debug de ferramentas</h2>
 <p class="fragment (appear)">
 O LLM nem sempre acerta. Problemas comuns:
 </p>
@@ -161,8 +161,8 @@ O LLM nem sempre acerta. Problemas comuns:
 
 </ol>
 </section>
-<section id="slide-org450adb7">
-<h3 id="org450adb7">Problema: LLM chama ferramenta errada</h3>
+<section id="slide-org3070e90">
+<h3 id="org3070e90">Problema: LLM chama ferramenta errada</h3>
 <p>
 Pergunta: "Que horas são?"
 LLM chama: <code>calculate</code> em vez de <code>get_time</code>
@@ -184,8 +184,8 @@ def get_time() -&gt; str:
 </code></pre>
 </div>
 </section>
-<section id="slide-org18be688">
-<h3 id="org18be688">Problema: argumentos errados</h3>
+<section id="slide-orgbd83409">
+<h3 id="orgbd83409">Problema: argumentos errados</h3>
 <p>
 LLM manda <code>operation</code>"234 vezes 987"= em vez de <code>"multiply"</code>
 </p>
@@ -205,16 +205,16 @@ def calculate(a: float, b: float, operation: str) -&gt; float:
 </code></pre>
 </div>
 </section>
-<section id="slide-org892593c">
-<h3 id="org892593c">Problema: ValidationError</h3>
+<section id="slide-org6321572">
+<h3 id="org6321572">Problema: ValidationError</h3>
 <p>
 Pydantic rejeita argumentos com tipo errado (ex.: passar texto onde espera número). O agente recebe o erro e pode <b>corrigir automaticamente</b>. Mas se acontece com frequência, a descrição da ferramenta precisa melhorar.
 </p>
 </section>
 </section>
 <section>
-<section id="slide-org986f46a">
-<h2 id="org986f46a">Ferramentas externas via MCP</h2>
+<section id="slide-orgbc8c5a1">
+<h2 id="orgbc8c5a1">Ferramentas externas via MCP</h2>
 <p>
 Até agora, você <b>escreveu</b> as ferramentas com <code>@tool</code>.
 </p>
@@ -238,8 +238,8 @@ E se <b>outra pessoa</b> escreveu?
 <a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>
 </p>
 </section>
-<section id="slide-org3490aac">
-<h3 id="org3490aac">Servidor MCP (<code>math_server.py</code>)</h3>
+<section id="slide-org47570d7">
+<h3 id="org47570d7">Servidor MCP (<code>math_server.py</code>)</h3>
 <div class="org-src-container">
 
 <pre   ><code class="python" >from mcp.server.fastmcp import FastMCP
@@ -265,8 +265,8 @@ if __name__ == "__main__":
 Quase idêntico ao <code>@tool</code>, mas <code>@mcp.tool()</code> e <code>FastMCP</code>.
 </p>
 </section>
-<section id="slide-org007ef98">
-<h3 id="org007ef98">Cliente: consumindo MCP no LangChain</h3>
+<section id="slide-orgfd25eb6">
+<h3 id="orgfd25eb6">Cliente: consumindo MCP no LangChain</h3>
 <div class="org-src-container">
 
 <pre   ><code class="python" >import subprocess
@@ -297,8 +297,8 @@ Ferramentas MCP viram <code>@tool</code> do LangChain — o agente não sabe a d
 O <code>errlog=subprocess.DEVNULL</code> evita o bug do <code>fileno()</code> no Jupyter/Colab.
 </p>
 </section>
-<section id="slide-org71fc966">
-<h3 id="org71fc966">Servidor MCP remoto (HTTP)</h3>
+<section id="slide-orgee0b994">
+<h3 id="orgee0b994">Servidor MCP remoto (HTTP)</h3>
 <div class="org-src-container">
 
 <pre   ><code class="python" ># Mesmo math_server.py, mas rodando como servidor HTTP
@@ -319,8 +319,8 @@ mcp.run(transport="streamable-http")
 </code></pre>
 </div>
 </section>
-<section id="slide-org6c57f4b">
-<h3 id="org6c57f4b">Cliente remoto (HTTP)</h3>
+<section id="slide-org93720b6">
+<h3 id="org93720b6">Cliente remoto (HTTP)</h3>
 <div class="org-src-container">
 
 <pre   ><code class="python" >from mcp import ClientSession
@@ -340,8 +340,8 @@ async with streamablehttp_client(
 </code></pre>
 </div>
 </section>
-<section id="slide-org43d918e">
-<h3 id="org43d918e">Cliente com auth (headers)</h3>
+<section id="slide-org5fea73b">
+<h3 id="org5fea73b">Cliente com auth (headers)</h3>
 <p>
 Servidor que exige token — caso real: SearXNG no Raspberry Pi.
 </p>
@@ -366,8 +366,8 @@ async with streamablehttp_client(
 O token vem de <code>$SEARXNG_MCP_TOKEN</code> (<code>export SEARXNG_MCP_TOKEN</code>&#x2026;= antes de rodar); o auth mora no <code>headers</code>, <code>ClientSession</code>, <code>load_mcp_tools</code> e o agente não mudam.
 </p>
 </section>
-<section id="slide-orgee2c6e9">
-<h3 id="orgee2c6e9">S07 vs S08</h3>
+<section id="slide-org324570e">
+<h3 id="org324570e">S07 vs S08</h3>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -412,8 +412,8 @@ Pra o agente, ferramenta é ferramenta. Não importa de onde veio.
 </section>
 </section>
 <section>
-<section id="slide-orgde415ea">
-<h2 id="orgde415ea">Múltiplos servidores MCP</h2>
+<section id="slide-org9de37fc">
+<h2 id="org9de37fc">Múltiplos servidores MCP</h2>
 <p>
 Vários servidores ao mesmo tempo, com <code>AsyncExitStack</code>:
 </p>
@@ -434,7 +434,7 @@ SERVIDORES = [
 </div>
 
 </section>
-<section id="slide-orgde415ea-split">
+<section id="slide-org9de37fc-split">
 
 <div class="org-src-container">
 
@@ -461,8 +461,8 @@ Monte um agente combinando ferramentas de <b>fontes diferentes</b> — sem códi
 </section>
 </section>
 <section>
-<section id="slide-orga1b3f2f" data-background="./slide_07.gif">
-<h2 id="orga1b3f2f">Para lembrar</h2>
+<section id="slide-org96160e9" data-background="./slide_07.gif">
+<h2 id="org96160e9">Para lembrar</h2>
 <blockquote >
 <p>
 "Ferramentas transformam conversa em ação.
@@ -482,8 +482,8 @@ MCP transforma integração em padrão."
 </section>
 </section>
 <section>
-<section id="slide-orgf9cf4fd" data-background="./slide_07.gif">
-<h2 id="orgf9cf4fd">Perguntas?</h2>
+<section id="slide-orga86740e" data-background="./slide_07.gif">
+<h2 id="orga86740e">Perguntas?</h2>
 </section>
 </section>
 </div>
