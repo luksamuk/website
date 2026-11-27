@@ -32,8 +32,8 @@
 <section id="sec-title-slide" data-background="./slide_04.gif"><p style="font-size:0.7em;opacity:0.6;">Lucas S. Vieira</p><br/><h2>Python + API de LLM</h2><br/><p style="font-size:0.85em;opacity:0.8;">Conectando com modelos locais</p><br/><p style="font-size:0.9em;color:#FFB033;">Guilda de IA</p>
 </section>
 <section>
-<section id="slide-org5c86475">
-<h2 id="org5c86475">Recap: Semana 04</h2>
+<section id="slide-org66a4ac0">
+<h2 id="org66a4ac0">Recap: Semana 04</h2>
 <ul>
 <li class="fragment appear">Variáveis, listas, dicionários, funções</li>
 <li class="fragment appear">Loops, condicionais, strings e JSON</li>
@@ -49,8 +49,8 @@
 </section>
 </section>
 <section>
-<section id="slide-org3135d42">
-<h2 id="org3135d42">O que é uma API de LLM?</h2>
+<section id="slide-org76e2201">
+<h2 id="org76e2201">O que é uma API de LLM?</h2>
 <ul>
 <li class="fragment appear">API = garçom entre seu código e o modelo</li>
 <li class="fragment appear">Você manda JSON, recebe JSON</li>
@@ -66,8 +66,8 @@ Entender HTTP = entender todas as APIs de LLM.
 </section>
 </section>
 <section>
-<section id="slide-orgf51a538">
-<h2 id="orgf51a538">O setup: Ollama</h2>
+<section id="slide-org8b6d8b8">
+<h2 id="org8b6d8b8">O setup: Ollama</h2>
 <div class="org-src-container">
 
 <pre   ><code class="bash" >curl -fsSL https://ollama.com/install.sh | sh
@@ -90,8 +90,8 @@ No Colab o notebook já faz o setup pra você.
 </section>
 </section>
 <section>
-<section id="slide-org89f413c">
-<h2 id="org89f413c">🔴 Demo 1: Colab — Ollama + gemma4</h2>
+<section id="slide-orgf218273">
+<h2 id="orgf218273">🔴 Demo 1: Colab — Ollama + gemma4</h2>
 <ol>
 <li>Abrir <code>luksamuk.codes/pages/guilda-ia</code> → Semana 05</li>
 <li>Clicar em 📓 <b>Colab</b></li>
@@ -107,8 +107,8 @@ Warm up de ~2-3 min na primeira vez. Depois: respostas rápidas.
 </section>
 </section>
 <section>
-<section id="slide-org8b29d15">
-<h2 id="org8b29d15">Chat com memória</h2>
+<section id="slide-orgcc1bbfe">
+<h2 id="orgcc1bbfe">Chat com memória</h2>
 <ul>
 <li class="fragment appear">Cada chamada manda o <b>histórico completo</b></li>
 <li class="fragment appear">O modelo não "lembra" — <b>recebe tudo de novo</b></li>
@@ -124,8 +124,8 @@ Warm up de ~2-3 min na primeira vez. Depois: respostas rápidas.
 </section>
 </section>
 <section>
-<section id="slide-orgeede00f">
-<h2 id="orgeede00f">Direto no motor: llama-server</h2>
+<section id="slide-org016d217">
+<h2 id="org016d217">Direto no motor: llama-server</h2>
 <div class="org-src-container">
 
 <pre   ><code class="bash" >llama-server \
@@ -141,8 +141,8 @@ Warm up de ~2-3 min na primeira vez. Depois: respostas rápidas.
 </code></pre>
 </div>
 </section>
-<section id="slide-org300fe7e">
-<h3 id="org300fe7e">Variante com reasoning</h3>
+<section id="slide-orgdae5781">
+<h3 id="orgdae5781">Variante com reasoning</h3>
 <div class="org-src-container">
 
 <pre   ><code class="bash" >llama-server \
@@ -159,8 +159,8 @@ Warm up de ~2-3 min na primeira vez. Depois: respostas rápidas.
 </section>
 </section>
 <section>
-<section id="slide-orgfdbbe23">
-<h2 id="orgfdbbe23">O padrão universal: <code>/v1/chat/completions</code></h2>
+<section id="slide-org596e131">
+<h2 id="org596e131">O padrão universal: <code>/v1/chat/completions</code></h2>
 <div class="org-src-container">
 
 <pre   ><code class="python" >import requests
@@ -186,8 +186,8 @@ print(json.dumps(response_dict, indent=2, sort_keys=True))
 </section>
 </section>
 <section>
-<section id="slide-orgbab2e28">
-<h2 id="orgbab2e28">Um código, N servidores</h2>
+<section id="slide-org15ca3e1">
+<h2 id="org15ca3e1">Um código, N servidores</h2>
 <div class="org-src-container">
 
 <pre   ><code class="python" >requests.post(url, json=payload)
@@ -207,8 +207,8 @@ Ferramentas como o llama-swap trocam de modelo a quente.
 </section>
 </section>
 <section>
-<section id="slide-org488f794">
-<h2 id="org488f794">Tratamento de Erros</h2>
+<section id="slide-org8d7ab84">
+<h2 id="org8d7ab84">Tratamento de Erros</h2>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides" style="font-size:0.7em;">
 
 
@@ -261,8 +261,8 @@ Erro clássico: esquecer de subir o servidor antes da requisição.
 </section>
 </section>
 <section>
-<section id="slide-org626c026">
-<h2 id="org626c026">Exercícios</h2>
+<section id="slide-orgee9ae1b">
+<h2 id="orgee9ae1b">Exercícios</h2>
 <ol>
 <li>Função <code>perguntar()</code> universal (só muda a URL)</li>
 <li>Chat com memória (dicts, sem classes)</li>
@@ -279,8 +279,8 @@ Todos os exercícios estão na apostila com gabarito.
 </section>
 </section>
 <section>
-<section id="slide-org4c9fec4">
-<h2 id="org4c9fec4">Para a próxima aula</h2>
+<section id="slide-orgcb05a13">
+<h2 id="orgcb05a13">Para a próxima aula</h2>
 <ul>
 <li class="fragment appear">Ter o Ollama instalado (local) — ou usar o Colab</li>
 <li class="fragment appear"><b>Nenhuma API key necessária</b> — o modelo é seu</li>
@@ -290,8 +290,8 @@ Todos os exercícios estão na apostila com gabarito.
 </section>
 </section>
 <section>
-<section id="slide-org392849b" data-background="./slide_04.gif">
-<h2 id="org392849b">Perguntas?</h2>
+<section id="slide-orgf15362b" data-background="./slide_04.gif">
+<h2 id="orgf15362b">Perguntas?</h2>
 </section>
 </section>
 </div>
