@@ -266,55 +266,55 @@ gtag('config', 'G-22RF3F5XE0');
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd54aabb">Alguns conceitos antes de começarmos</a>
+<li><a href="#org4ae345b">Alguns conceitos antes de começarmos</a>
 <ul>
-<li><a href="#orgc8bbfdd">Notação auxiliar</a></li>
+<li><a href="#org6346520">Notação auxiliar</a></li>
 </ul>
 </li>
-<li><a href="#orgc9c08ff">Funções principais do interpretador</a>
+<li><a href="#org27e136d">Funções principais do interpretador</a>
 <ul>
-<li><a href="#orgad04310">Eval</a>
+<li><a href="#org38e18d3">Eval</a>
 <ul>
-<li><a href="#org8582116">Iniciando a função</a></li>
-<li><a href="#org94266ea">Expressões auto-interpretáveis</a></li>
-<li><a href="#orgc1d2565">Símbolos</a></li>
-<li><a href="#org01c9bf9">Quoting</a></li>
-<li><a href="#org05fde8a">Clausuras</a></li>
-<li><a href="#org62acc4d">Condicionais</a></li>
-<li><a href="#org517c1f5">Definições de valores</a></li>
-<li><a href="#org7d353e7">Aplicação de funções</a></li>
+<li><a href="#org5baf8a4">Iniciando a função</a></li>
+<li><a href="#org76e6aae">Expressões auto-interpretáveis</a></li>
+<li><a href="#orgb15aa85">Símbolos</a></li>
+<li><a href="#orgd3027a0">Quoting</a></li>
+<li><a href="#org3868e2a">Clausuras</a></li>
+<li><a href="#orgfcfd7f8">Condicionais</a></li>
+<li><a href="#orgaad97cf">Definições de valores</a></li>
+<li><a href="#orgee87859">Aplicação de funções</a></li>
 </ul>
 </li>
-<li><a href="#orga7b8d09">Apply</a>
+<li><a href="#orgaa12f30">Apply</a>
 <ul>
-<li><a href="#org1db2363">Iniciando a função</a></li>
-<li><a href="#org398b4ae">Aplicação de primitivas</a></li>
-<li><a href="#orge8c2182">Aplicação de clausuras</a></li>
-<li><a href="#orgcc924d9">Outras disposições</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#orged9102a">Funções auxiliares</a>
-<ul>
-<li><a href="#orgdb646fd">Evlist</a></li>
-<li><a href="#org61f5c5d">Evcond</a></li>
-<li><a href="#org1e38bc9">Contextos</a>
-<ul>
-<li><a href="#orgf62882c">Ligação entre símbolos e valores</a></li>
-<li><a href="#org10f73e9">Consulta</a></li>
-<li><a href="#org0d25861">Definição de variáveis</a></li>
+<li><a href="#org884325a">Iniciando a função</a></li>
+<li><a href="#org24d0903">Aplicação de primitivas</a></li>
+<li><a href="#orga97451c">Aplicação de clausuras</a></li>
+<li><a href="#orga545f07">Outras disposições</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orge39fe6e">Testando o interpretador</a>
+<li><a href="#org4006d13">Funções auxiliares</a>
 <ul>
-<li><a href="#orgb29beec">Contexto global</a></li>
-<li><a href="#org63e4c08">Testes</a></li>
+<li><a href="#org88a833c">Evlist</a></li>
+<li><a href="#org0b14032">Evcond</a></li>
+<li><a href="#org301b725">Contextos</a>
+<ul>
+<li><a href="#orgd6ab233">Ligação entre símbolos e valores</a></li>
+<li><a href="#org0bb0e92">Consulta</a></li>
+<li><a href="#orgab781c1">Definição de variáveis</a></li>
 </ul>
 </li>
-<li><a href="#org451140f">Conclusão</a></li>
+</ul>
+</li>
+<li><a href="#org10569f3">Testando o interpretador</a>
+<ul>
+<li><a href="#org470ba83">Contexto global</a></li>
+<li><a href="#org8e36080">Testes</a></li>
+</ul>
+</li>
+<li><a href="#orgb89a7f3">Conclusão</a></li>
 </ul>
 </div>
 </div>
@@ -334,14 +334,14 @@ ver com a ideia de testá-la.
 </p>
 
 
-<div id="org030b04b" class="figure">
+<div id="orgf548c41" class="figure">
 <p><img src="./img/metacircular_sicp.svg" alt="metacircular_sicp.svg" class="org-svg" />
 </p>
 <p><span class="figure-number">Figura 1: </span>Representação visual de um interpretador metacircular.<br/>Fonte: <a href="https://sarabander.github.io/sicp/html/4_002e1.xhtml">Structure and Interpretation of Computer Programs</a> (editado).</p>
 </div>
-<div id="outline-container-orgd54aabb" class="outline-2">
-<h2 id="orgd54aabb">Alguns conceitos antes de começarmos</h2>
-<div class="outline-text-2" id="text-orgd54aabb">
+<div id="outline-container-org4ae345b" class="outline-2">
+<h2 id="org4ae345b">Alguns conceitos antes de começarmos</h2>
+<div class="outline-text-2" id="text-org4ae345b">
 <p>
 De acordo com  a Wiki Wiki Web<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>, um  interpretador metacircular é
 um  interpretador  escrito na  mesma  linguagem  que interpreta.  Para
@@ -365,9 +365,9 @@ zero, mas sim uma  abstração em alto nível de uma  linguagem (ou de um
 <i>subset</i> dela), feita nela mesma.
 </p>
 </div>
-<div id="outline-container-orgc8bbfdd" class="outline-3">
-<h3 id="orgc8bbfdd">Notação auxiliar</h3>
-<div class="outline-text-3" id="text-orgc8bbfdd">
+<div id="outline-container-org6346520" class="outline-3">
+<h3 id="org6346520">Notação auxiliar</h3>
+<div class="outline-text-3" id="text-org6346520">
 <p>
 O interpretador metacircular nada mais é  que testes feitos em cima de
 expressões  de  Lisp, no  nosso  caso  S-expressions, que  na  verdade
@@ -423,9 +423,9 @@ uma função auxiliar do interpretador, por exemplo.
 </div>
 </div>
 </div>
-<div id="outline-container-orgc9c08ff" class="outline-2">
-<h2 id="orgc9c08ff">Funções principais do interpretador</h2>
-<div class="outline-text-2" id="text-orgc9c08ff">
+<div id="outline-container-org27e136d" class="outline-2">
+<h2 id="org27e136d">Funções principais do interpretador</h2>
+<div class="outline-text-2" id="text-org27e136d">
 <p>
 O  nosso  interpretador  é,  na verdade,  uma  aplicação  extremamente
 simples:  vamos definir  duas  funções, chamadas  <code>eval.</code>  e <code>apply.</code>  (os
@@ -438,9 +438,9 @@ Nos próximos passos, nós vamos programar ambas essas funções, cláusula
 por cláusula.
 </p>
 </div>
-<div id="outline-container-orgad04310" class="outline-3">
-<h3 id="orgad04310">Eval</h3>
-<div class="outline-text-3" id="text-orgad04310">
+<div id="outline-container-org38e18d3" class="outline-3">
+<h3 id="org38e18d3">Eval</h3>
+<div class="outline-text-3" id="text-org38e18d3">
 <p>
 A  função <code>eval.</code>  nada  mais é  que  uma análise  de  casos; em  outras
 palavras, um encadeamento de verificações de condições e despachos com
@@ -477,9 +477,9 @@ A função completa é extremamente sucinta:
 Vamos esmiuçar a sua programação.
 </p>
 </div>
-<div id="outline-container-org8582116" class="outline-4">
-<h4 id="org8582116">Iniciando a função</h4>
-<div class="outline-text-4" id="text-org8582116">
+<div id="outline-container-org5baf8a4" class="outline-4">
+<h4 id="org5baf8a4">Iniciando a função</h4>
+<div class="outline-text-4" id="text-org5baf8a4">
 <p>
 Aqui, realizaremos a avaliação da expressão  <code>exp</code> sob o contexto <code>env</code>. O
 contexto  é  algo  como  uma tabela  de  relações  \(\textrm{símbolo}\,
@@ -495,9 +495,9 @@ criada usando apenas S-expressions.
 </div>
 </div>
 </div>
-<div id="outline-container-org94266ea" class="outline-4">
-<h4 id="org94266ea">Expressões auto-interpretáveis</h4>
-<div class="outline-text-4" id="text-org94266ea">
+<div id="outline-container-org76e6aae" class="outline-4">
+<h4 id="org76e6aae">Expressões auto-interpretáveis</h4>
+<div class="outline-text-4" id="text-org76e6aae">
 <p>
 Alguns tipos  de S-expressions,  quando interpretadas, resultam  em si
 mesmas.      Chamamos     estas    S-expressions     de     expressões
@@ -525,9 +525,9 @@ e não tocaremos em suas definições.
 </div>
 </div>
 </div>
-<div id="outline-container-orgc1d2565" class="outline-4">
-<h4 id="orgc1d2565">Símbolos</h4>
-<div class="outline-text-4" id="text-orgc1d2565">
+<div id="outline-container-orgb15aa85" class="outline-4">
+<h4 id="orgb15aa85">Símbolos</h4>
+<div class="outline-text-4" id="text-orgb15aa85">
 <p>
 Se a expressão  em questão for um símbolo, então  retornaremos o valor
 que estiver associado ao símbolo. Não  vamos nos preocupar agora com o
@@ -552,9 +552,9 @@ melhor esta possibilidade mais tarde.
 </div>
 </div>
 </div>
-<div id="outline-container-org01c9bf9" class="outline-4">
-<h4 id="org01c9bf9">Quoting</h4>
-<div class="outline-text-4" id="text-org01c9bf9">
+<div id="outline-container-orgd3027a0" class="outline-4">
+<h4 id="orgd3027a0">Quoting</h4>
+<div class="outline-text-4" id="text-orgd3027a0">
 <p>
 Se a  expressão for uma lista  adequada cujo primeiro elemento  seja o
 símbolo  <code>quote</code>, então  sua  interpretação é  o  segundo símbolo.  Isto
@@ -584,9 +584,9 @@ interessante  pensar  que  o  leitor transformará  essa  expressão  em
 </div>
 </div>
 </div>
-<div id="outline-container-org05fde8a" class="outline-4">
-<h4 id="org05fde8a">Clausuras</h4>
-<div class="outline-text-4" id="text-org05fde8a">
+<div id="outline-container-org3868e2a" class="outline-4">
+<h4 id="org3868e2a">Clausuras</h4>
+<div class="outline-text-4" id="text-org3868e2a">
 <p>
 A  próxima   possibilidade  é  uma   forma  que  indique   uma  função
 anônima. Precisamos criar algum tipo  de objeto que descreva a função,
@@ -616,9 +616,9 @@ aqui, está contido na variável <code>env</code>.
 </div>
 </div>
 </div>
-<div id="outline-container-org62acc4d" class="outline-4">
-<h4 id="org62acc4d">Condicionais</h4>
-<div class="outline-text-4" id="text-org62acc4d">
+<div id="outline-container-orgfcfd7f8" class="outline-4">
+<h4 id="orgfcfd7f8">Condicionais</h4>
+<div class="outline-text-4" id="text-orgfcfd7f8">
 <p>
 Outra  possibilidade é  a  condicional  <code>cond</code>. Originalmente,  Majestic
 implementa <code>cond</code> como um <i>macro</i> que utiliza <code>if</code> por baixo dos panos. Aqui
@@ -664,9 +664,9 @@ adequada dele sob o <i>contexto</i> <code>env</code>.
 </div>
 </div>
 </div>
-<div id="outline-container-org517c1f5" class="outline-4">
-<h4 id="org517c1f5">Definições de valores</h4>
-<div class="outline-text-4" id="text-org517c1f5">
+<div id="outline-container-orgaad97cf" class="outline-4">
+<h4 id="orgaad97cf">Definições de valores</h4>
+<div class="outline-text-4" id="text-orgaad97cf">
 <p>
 Quando estamos lidando  com uma expressão iniciada por  <code>def</code>, esta será
 uma forma de  definir, globalmente, um valor \(y\) associado  a um certo
@@ -696,9 +696,9 @@ por parâmetro à  função em questão, e não o  valor definido através de
 </div>
 </div>
 </div>
-<div id="outline-container-org7d353e7" class="outline-4">
-<h4 id="org7d353e7">Aplicação de funções</h4>
-<div class="outline-text-4" id="text-org7d353e7">
+<div id="outline-container-orgee87859" class="outline-4">
+<h4 id="orgee87859">Aplicação de funções</h4>
+<div class="outline-text-4" id="text-orgee87859">
 <p>
 Até agora, tudo o que foi apresentado está relacionado ao que chamamos
 de  <i>formas   especiais</i>.  Estas   formas  são  formas   específicas  de
@@ -746,9 +746,9 @@ que abordaremos agora.
 </div>
 </div>
 </div>
-<div id="outline-container-orga7b8d09" class="outline-3">
-<h3 id="orga7b8d09">Apply</h3>
-<div class="outline-text-3" id="text-orga7b8d09">
+<div id="outline-container-orgaa12f30" class="outline-3">
+<h3 id="orgaa12f30">Apply</h3>
+<div class="outline-text-3" id="text-orgaa12f30">
 <p>
 A função <code>apply.</code> é bem mais simples. Trata-se da mesma ideia de análise
 de  casos.  Porém,  aqui  vamos  tratar apenas  de  três situações  em
@@ -777,9 +777,9 @@ específico.
 Veremos agora sua construção passo-a-passo.
 </p>
 </div>
-<div id="outline-container-org1db2363" class="outline-4">
-<h4 id="org1db2363">Iniciando a função</h4>
-<div class="outline-text-4" id="text-org1db2363">
+<div id="outline-container-org884325a" class="outline-4">
+<h4 id="org884325a">Iniciando a função</h4>
+<div class="outline-text-4" id="text-org884325a">
 <p>
 <code>apply.</code> recebe  uma certa função  <code>proc</code> e  uma lista de  argumentos <code>args</code>
 como parâmetro.   Vamos assumir  que os  argumentos já  tenham passado
@@ -795,9 +795,9 @@ portanto de serem interpretados novamente antes de seu uso.
 </div>
 </div>
 </div>
-<div id="outline-container-org398b4ae" class="outline-4">
-<h4 id="org398b4ae">Aplicação de primitivas</h4>
-<div class="outline-text-4" id="text-org398b4ae">
+<div id="outline-container-org24d0903" class="outline-4">
+<h4 id="org24d0903">Aplicação de primitivas</h4>
+<div class="outline-text-4" id="text-org24d0903">
 <p>
 O primeiro passo  é avaliar se o procedimento em  questão é uma função
 primitiva. Em  Majestic, isso possui um  significado muito específico,
@@ -826,9 +826,9 @@ recurso subjacente da linguagem utilizada na programação.
 </div>
 </div>
 </div>
-<div id="outline-container-orge8c2182" class="outline-4">
-<h4 id="orge8c2182">Aplicação de clausuras</h4>
-<div class="outline-text-4" id="text-orge8c2182">
+<div id="outline-container-orga97451c" class="outline-4">
+<h4 id="orga97451c">Aplicação de clausuras</h4>
+<div class="outline-text-4" id="text-orga97451c">
 <p>
 Caso o procedimento  em questão seja uma função  definida pelo usuário
 &#x2013; uma <i>clausura</i> &#x2013;, então teremos uma forma bem explícita de lidar com
@@ -872,9 +872,9 @@ especial da operação  \(e\) definida acima. Em  outras palavras, \(v[\texttt{E
 </div>
 </div>
 </div>
-<div id="outline-container-orgcc924d9" class="outline-4">
-<h4 id="orgcc924d9">Outras disposições</h4>
-<div class="outline-text-4" id="text-orgcc924d9">
+<div id="outline-container-orga545f07" class="outline-4">
+<h4 id="orga545f07">Outras disposições</h4>
+<div class="outline-text-4" id="text-orga545f07">
 <p>
 Poderiam ocorrer outros casos  de aplicação no interpretador. Todavia,
 isto não ocorre aqui.
@@ -894,17 +894,17 @@ a primitiva <code>err</code> de Majestic para propagar tal erro quando ocorrer.
 </div>
 </div>
 </div>
-<div id="outline-container-orged9102a" class="outline-2">
-<h2 id="orged9102a">Funções auxiliares</h2>
-<div class="outline-text-2" id="text-orged9102a">
+<div id="outline-container-org4006d13" class="outline-2">
+<h2 id="org4006d13">Funções auxiliares</h2>
+<div class="outline-text-2" id="text-org4006d13">
 <p>
 As funções  que descrevo a  seguir são auxiliares, portanto  não serei
 muito rigoroso, só explicarei por alto o que fazem.
 </p>
 </div>
-<div id="outline-container-orgdb646fd" class="outline-3">
-<h3 id="orgdb646fd">Evlist</h3>
-<div class="outline-text-3" id="text-orgdb646fd">
+<div id="outline-container-org88a833c" class="outline-3">
+<h3 id="org88a833c">Evlist</h3>
+<div class="outline-text-3" id="text-org88a833c">
 <p>
 Interpreta  uma  lista de  expressões,  retornando  uma lista  com  os
 resultados das interpretações. Simples assim.
@@ -921,9 +921,9 @@ resultados das interpretações. Simples assim.
 </div>
 </div>
 </div>
-<div id="outline-container-org61f5c5d" class="outline-3">
-<h3 id="org61f5c5d">Evcond</h3>
-<div class="outline-text-3" id="text-org61f5c5d">
+<div id="outline-container-org0b14032" class="outline-3">
+<h3 id="org0b14032">Evcond</h3>
+<div class="outline-text-3" id="text-org0b14032">
 <p>
 A ideia é  simples: O corpo de  <code>cond</code> é composto de \(n\)  listas de dois
 elementos.  Os  elementos  são,  respectivamente, um  <i>predicado</i>  e  um
@@ -955,9 +955,9 @@ Se não houver mais listas a serem varridas, <code>nil</code> é retornado.
 </div>
 </div>
 </div>
-<div id="outline-container-org1e38bc9" class="outline-3">
-<h3 id="org1e38bc9">Contextos</h3>
-<div class="outline-text-3" id="text-org1e38bc9">
+<div id="outline-container-org301b725" class="outline-3">
+<h3 id="org301b725">Contextos</h3>
+<div class="outline-text-3" id="text-org301b725">
 <p>
 O  próximo  tópico   auxiliar  é  o  gerenciamento   de  contextos  de
 interpretação,   relacionados  à   notação  \(e[...]\)   que  utilizamos
@@ -970,9 +970,9 @@ vazio.  E  geralmente,  esses  contextos  são  criados  ou  estendidos
 temporariamente durante a aplicação de clausuras, funções do usuário.
 </p>
 </div>
-<div id="outline-container-orgf62882c" class="outline-4">
-<h4 id="orgf62882c">Ligação entre símbolos e valores</h4>
-<div class="outline-text-4" id="text-orgf62882c">
+<div id="outline-container-orgd6ab233" class="outline-4">
+<h4 id="orgd6ab233">Ligação entre símbolos e valores</h4>
+<div class="outline-text-4" id="text-orgd6ab233">
 <p>
 As funções auxiliares  <code>bind.</code> e <code>pair-up.</code> são responsáveis  por ligar um
 conjunto de  variáveis a  seus respectivos valores,  e então  criar um
@@ -1008,9 +1008,9 @@ contexto antigo (sem modificá-lo).
 </div>
 </div>
 </div>
-<div id="outline-container-org10f73e9" class="outline-4">
-<h4 id="org10f73e9">Consulta</h4>
-<div class="outline-text-4" id="text-org10f73e9">
+<div id="outline-container-org0bb0e92" class="outline-4">
+<h4 id="org0bb0e92">Consulta</h4>
+<div class="outline-text-4" id="text-org0bb0e92">
 <p>
 A consulta de um símbolo em um contexto nada mais é que varrer cada um
 de seus <i>frames</i> e, nestes <i>frames</i>, procurar nos pares de variáveis se há
@@ -1050,9 +1050,9 @@ correspondente.
 </div>
 </div>
 </div>
-<div id="outline-container-org0d25861" class="outline-4">
-<h4 id="org0d25861">Definição de variáveis</h4>
-<div class="outline-text-4" id="text-org0d25861">
+<div id="outline-container-orgab781c1" class="outline-4">
+<h4 id="orgab781c1">Definição de variáveis</h4>
+<div class="outline-text-4" id="text-orgab781c1">
 <p>
 Durante o  uso da  forma especial  <code>def</code>, o  que se  faz é  modificar um
 contexto inicial, que aqui armazenaremos na variável <code>*env*</code>, sendo esta
@@ -1083,17 +1083,17 @@ apontar para esse novo contexto, sendo, portanto, <b>modificado</b>.
 </div>
 </div>
 </div>
-<div id="outline-container-orge39fe6e" class="outline-2">
-<h2 id="orge39fe6e">Testando o interpretador</h2>
-<div class="outline-text-2" id="text-orge39fe6e">
+<div id="outline-container-org10569f3" class="outline-2">
+<h2 id="org10569f3">Testando o interpretador</h2>
+<div class="outline-text-2" id="text-org10569f3">
 <p>
 Agora que  temos todas as  partes do interpretador,  basta realizarmos
 testes com ele.
 </p>
 </div>
-<div id="outline-container-orgb29beec" class="outline-3">
-<h3 id="orgb29beec">Contexto global</h3>
-<div class="outline-text-3" id="text-orgb29beec">
+<div id="outline-container-org470ba83" class="outline-3">
+<h3 id="org470ba83">Contexto global</h3>
+<div class="outline-text-3" id="text-org470ba83">
 <p>
 Vamos começar  definindo o  contexto global, <code>*env*</code>.  Definimos algumas
 funções essenciais.
@@ -1134,9 +1134,9 @@ metacircular.
 </div>
 </div>
 </div>
-<div id="outline-container-org63e4c08" class="outline-3">
-<h3 id="org63e4c08">Testes</h3>
-<div class="outline-text-3" id="text-org63e4c08">
+<div id="outline-container-org8e36080" class="outline-3">
+<h3 id="org8e36080">Testes</h3>
+<div class="outline-text-3" id="text-org8e36080">
 <p>
 Os testes em si podem ser  feitos diretamente através do uso da função
 <code>eval.</code>,   bastando  fornecer   o  contexto   <code>*env*</code>  como   contexto  de
@@ -1187,9 +1187,9 @@ v[(((fn (x) (fn (y) (+ x y))) 3) 4)] = 7
 </div>
 </div>
 </div>
-<div id="outline-container-org451140f" class="outline-2">
-<h2 id="org451140f">Conclusão</h2>
-<div class="outline-text-2" id="text-org451140f">
+<div id="outline-container-orgb89a7f3" class="outline-2">
+<h2 id="orgb89a7f3">Conclusão</h2>
+<div class="outline-text-2" id="text-orgb89a7f3">
 <p>
 O interpretador metacircular aqui produzido é uma versão modificada do
 interpretador construído  no <a href="https://sarabander.github.io/sicp/html/4_002e1.xhtml#g_t4_002e1">Structure and Interpretation  of Computer
