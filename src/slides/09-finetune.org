@@ -1,0 +1,118 @@
+#+TITLE: Fine-Tuning: Moldando Modelos
+#+AUTHOR: Lucas S. Vieira
+#+SUBTITLE: LoRA, quantização e datasets — na RTX 3050 de 6GB
+#+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js@4/
+#+REVEAL_THEME: night
+#+REVEAL_PLUGINS: (highlight)
+#+REVEAL_MARGIN: 0.1
+#+REVEAL_MIN_SCALE: 0.5
+#+REVEAL_MAX_SCALE: 2.0
+#+OPTIONS: toc:nil num:nil
+#+REVEAL_TITLE_SLIDE: <p style="font-size:0.7em;opacity:0.6;">%a</p><br/><h2>%t</h2><br/><p style="font-size:0.85em;opacity:0.8;">%s</p><br/><p style="font-size:0.9em;color:#FFB033;">Guilda de IA</p>
+#+REVEAL_TITLE_SLIDE_BACKGROUND: ./slide_10.gif
+
+* Recap: Semana 09
+
+- Embeddings e similaridade: RAG injeta conhecimento no contexto
+
+#+BEGIN_QUOTE
+O prompt pede, o RAG informa, o LoRA transforma.
+#+END_QUOTE
+
+* No radar (pincelada; não entram hoje)
+
+- WSP/WSR (nov): LLMs lendo pesos e prevendo efeitos de edits
+- Plato's Key (25/11): troca o encoder 32B do H3 por um 2B
+- RSI (24/11): self-improvement virou projeto de lei nos EUA
+
+* O que é fine-tuning
+
+- Continuar o treino com SEUS dados
+- Os pesos mudam; adapters são trocáveis
+- Prompt e RAG não mudam nenhum peso
+
+* O espectro
+
+- Prompt: barato, efêmero
+- RAG: conhecimento fresco no contexto
+- LoRA: comportamento novo no modelo
+- Full fine-tune: tudo muda — fora do nosso alcance
+
+* Pré-treino vs pós-treino
+
+- Pré-treino: próximo token, meses de GPU
+- Pós-treino: SFT e RLHF — o modelo aprende a se comportar
+- Fine-tune caseiro = pós-treino em escala de hobby
+
+* Formatos: safetensors e GGUF
+
+- Safetensors: pesos crus (F16/BF16) do mundo HuggingFace
+- GGUF: contêiner do llama.cpp; quantização é escolha de representação
+- Quantização: =Q8_0=, =Q4_K_M= — menos bits, menos memória
+- O =:qat= do gemma4? Treino que simula a quantização (QAT)
+
+* LoRA: o truque
+
+- Congela os pesos originais (W); o treino aprende só A e B
+- A e B = o "arquivo de ajuste": poucos % dos parâmetros
+- O adapter é um arquivo pequeno, o modelo base fica intacto
+- QLoRA: variante com base em 4bit, para memória apertada
+
+** Diagrama LoRA
+#+ATTR_HTML: :alt Diagrama LoRA :height 420px;
+[[./lora-diagram.svg]]
+
+* Caso: LoRA em vídeo — o duelo
+
+- Par publicado: clip base x clip com stack (5,3s, story cropado)
+- ANTES: zero LoRA — física de marshmallow
+- DEPOIS: =weapon_speed= @0.7 + =kinetic_chain= @0.8 (KinetiX)
+
+** Antes / depois
+#+HTML: <div style="display:flex; gap:12px;">
+#+HTML: <div style="flex:1; text-align:center;"><video width="620" controls preload="metadata"><source src="09-duelo-sem-lora.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><p style="font-size:0.8em;color:#aaa;">SEM LoRA</p></div>
+#+HTML: <div style="flex:1; text-align:center;"><video width="620" controls preload="metadata"><source src="09-duelo-com-lora.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><p style="font-size:0.8em;color:#aaa;">COM LoRA (stack KinetiX)</p></div>
+#+HTML: </div>
+
+** Os dois controles do A/B
+
+- =weapon_speed= @0.7 — o clock dos swings
+- =kinetic_chain= @0.8 — força no impacto (recoil e stagger)
+
+=fracture_impact= fica para o filme completo; no A/B entrou só o stack dos dois
+
+* Dataset: o ingrediente de verdade
+
+- JSONL conversacional: user pergunta, assistant responde
+- Real (HaGRID) vs sintético (voice lines)
+- Pequeno e limpo vence grande e sujo
+
+* Caso: hand tracking (LFM2.5-VL-450M)
+
+- 16.323 imagens, ~30% negativos, resposta vazia =[]=
+- Duas mãos oversampled x2
+- GGUF =Q8_0= no fleet, app de webcam em tempo real
+
+* Caso: portal cores (LFM2.5-350M)
+
+- Voice lines → dataset sintético, 3 cores
+- Rank 16, alpha 32, epochs 5, minutos de treino
+- Eval com embeddings da Semana 09
+
+* Quando NÃO fazer fine-tuning
+
+- RAG resolve? Prompt resolve?
+- Cada iteração é um novo treino
+- Esquecimento catastrófico — estragar com cuidado
+
+* Recap
+
+- Pesos congelados + desvio aprendido = LoRA
+- Adapter pequeno, modelo base intacto
+- GGUF é contêiner; quantização é escolha
+- Dataset pequeno e limpo vence grande e sujo
+- RAG ou LoRA: conhecimento x comportamento
+
+#+BEGIN_QUOTE
+SFT imita o gabarito; preferência afina o resto.
+#+END_QUOTE

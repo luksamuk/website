@@ -56,7 +56,7 @@ find "$REPO_DIR/docs" -exec chown $(id -u):$(id -g) {} 2>/dev/null || true
 
 # Copy extra slide assets that org-reveal references but Docker doesn't copy
 # Files in docs/ are owned by root (Docker), so we need Docker to copy them
-for ext in js css; do
+for ext in js css svg; do
     for f in src/slides/*."$ext"; do
         [ -f "$f" ] && docker run --rm -v "$REPO_DIR:/root/app" "$DOCKER_IMAGE" \
             cp "/root/app/$f" "/root/app/docs/slides/$(basename "$f")" 2>/dev/null || true
