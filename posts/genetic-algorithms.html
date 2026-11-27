@@ -234,51 +234,51 @@ gtag('config', 'G-22RF3F5XE0');
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3f38057">Introduction</a>
+<li><a href="#orgaffe5ff">Introduction</a>
 <ul>
 <li>
 <ul>
-<li><a href="#org6c0b920">ACHTUNG!</a></li>
+<li><a href="#orgcc610b1">ACHTUNG!</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org7b03427">Initial population</a>
+<li><a href="#org0aa81c1">Initial population</a>
 <ul>
-<li><a href="#org5c0759a">Proto-chromosomes</a>
+<li><a href="#orgb65ede5">Proto-chromosomes</a>
 <ul>
-<li><a href="#org18d99b4">Example: Checking zygote generation</a></li>
+<li><a href="#org85bee52">Example: Checking zygote generation</a></li>
 </ul>
 </li>
-<li><a href="#org85e0cb7">Generating initial chromosomes</a></li>
+<li><a href="#org199a4fe">Generating initial chromosomes</a></li>
 </ul>
 </li>
-<li><a href="#org503ee3b">Computing fitness</a>
+<li><a href="#org8d79906">Computing fitness</a>
 <ul>
-<li><a href="#org03c68cb">Example: Checking generated population</a></li>
+<li><a href="#org5746ddf">Example: Checking generated population</a></li>
 </ul>
 </li>
-<li><a href="#orgf096916">Selection</a>
+<li><a href="#org5f80b3d">Selection</a>
 <ul>
-<li><a href="#orgcab5096">Example: Checking selected chromosomes</a></li>
+<li><a href="#orgda9ee62">Example: Checking selected chromosomes</a></li>
 </ul>
 </li>
-<li><a href="#orgb0ab293">Crossover (Breeding)</a></li>
-<li><a href="#org3196e00">Mutation</a>
+<li><a href="#orgb7be8ac">Crossover (Breeding)</a></li>
+<li><a href="#org9efc2d0">Mutation</a>
 <ul>
-<li><a href="#orgf0b31c6">Example: Testing the mutation algorithm</a></li>
+<li><a href="#org7c03eac">Example: Testing the mutation algorithm</a></li>
 </ul>
 </li>
-<li><a href="#org08c843e">Crossover (Finalization)</a></li>
-<li><a href="#orga647750">Convergence</a></li>
-<li><a href="#org0360f47">Debriefing and running the genetic algorithm</a></li>
-<li><a href="#org4fec7a1">Conclusion</a></li>
+<li><a href="#org7fdd1fe">Crossover (Finalization)</a></li>
+<li><a href="#org2752ce4">Convergence</a></li>
+<li><a href="#org3bb7abe">Debriefing and running the genetic algorithm</a></li>
+<li><a href="#org0d34a5f">Conclusion</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3f38057" class="outline-2">
-<h2 id="org3f38057">Introduction</h2>
-<div class="outline-text-2" id="text-org3f38057">
+<div id="outline-container-orgaffe5ff" class="outline-2">
+<h2 id="orgaffe5ff">Introduction</h2>
+<div class="outline-text-2" id="text-orgaffe5ff">
 <p>
 A teacher of mine tasked me with the challenge of building a genetic algorithm
 to solve diophantine equations. Before I jump into it, I will first attempt to
@@ -296,9 +296,9 @@ This GA is built using Common Lisp, due to my distaste for Java. If you're
 allergic to parenthesis, you've been warned.
 </p>
 </div>
-<div id="outline-container-org6c0b920" class="outline-4">
-<h4 id="org6c0b920">ACHTUNG!</h4>
-<div class="outline-text-4" id="text-org6c0b920">
+<div id="outline-container-orgcc610b1" class="outline-4">
+<h4 id="orgcc610b1">ACHTUNG!</h4>
+<div class="outline-text-4" id="text-orgcc610b1">
 <p>
 Since this post is the reproduction of following a tutorial and also my first
 attempt at producing a genetic algorithm, some or all of the things here might
@@ -313,9 +313,9 @@ file (<code>org-mode</code>; better viewed inside Emacs) <a href="https://raw.gi
 </div>
 </div>
 </div>
-<div id="outline-container-org7b03427" class="outline-2">
-<h2 id="org7b03427">Initial population</h2>
-<div class="outline-text-2" id="text-org7b03427">
+<div id="outline-container-org0aa81c1" class="outline-2">
+<h2 id="org0aa81c1">Initial population</h2>
+<div class="outline-text-2" id="text-org0aa81c1">
 <p>
 Population is stored in a list. Unfortunately, this means that checking if a
 chromosome is in the list is <code>O(n)</code> speed at worst-case scenario (which is also a
@@ -337,9 +337,9 @@ stored in <code>*fittest*</code>. <code>*max-fitness*</code> tells us the least 
 expecting. And then, we have an initial <code>*rnd-state*</code> for randomization purposes.
 </p>
 </div>
-<div id="outline-container-org5c0759a" class="outline-3">
-<h3 id="org5c0759a">Proto-chromosomes</h3>
-<div class="outline-text-3" id="text-org5c0759a">
+<div id="outline-container-orgb65ede5" class="outline-3">
+<h3 id="orgb65ede5">Proto-chromosomes</h3>
+<div class="outline-text-3" id="text-orgb65ede5">
 <p>
 Having a 32-bit number as chromosome also means that we need to look at the 16
 least significant bits at crossover phase, but the 16 most significant bits can
@@ -382,9 +382,9 @@ leading positions with zeroes. We can even build a function for that:
 </pre>
 </div>
 </div>
-<div id="outline-container-org18d99b4" class="outline-4">
-<h4 id="org18d99b4">Example: Checking zygote generation</h4>
-<div class="outline-text-4" id="text-org18d99b4">
+<div id="outline-container-org85bee52" class="outline-4">
+<h4 id="org85bee52">Example: Checking zygote generation</h4>
+<div class="outline-text-4" id="text-org85bee52">
 <p>
 Here is an example of what happens when you print an immediately created
 proto. The first line is the actual value of the 32-bit integer, and the second
@@ -399,9 +399,9 @@ line is the binary representation of such integer, when you call
 </div>
 </div>
 </div>
-<div id="outline-container-org85e0cb7" class="outline-3">
-<h3 id="org85e0cb7">Generating initial chromosomes</h3>
-<div class="outline-text-3" id="text-org85e0cb7">
+<div id="outline-container-org199a4fe" class="outline-3">
+<h3 id="org199a4fe">Generating initial chromosomes</h3>
+<div class="outline-text-3" id="text-org199a4fe">
 <p>
 We generate our first ten chromosomes in a very simple way. We just generate
 them from zygotes and put them on the list. We also use a helper macro which
@@ -494,9 +494,9 @@ bitmasks at the beginning.
 </div>
 </div>
 </div>
-<div id="outline-container-org503ee3b" class="outline-2">
-<h2 id="org503ee3b">Computing fitness</h2>
-<div class="outline-text-2" id="text-org503ee3b">
+<div id="outline-container-org8d79906" class="outline-2">
+<h2 id="org8d79906">Computing fitness</h2>
+<div class="outline-text-2" id="text-org8d79906">
 <p>
 Our fitness is calculated by the amount of <code>1</code>'s in the binary representation of
 our number. The more the amount, the better.
@@ -535,9 +535,9 @@ We also add a convenient function for printing the chromosome with its fitness.
 </pre>
 </div>
 </div>
-<div id="outline-container-org03c68cb" class="outline-3">
-<h3 id="org03c68cb">Example: Checking generated population</h3>
-<div class="outline-text-3" id="text-org03c68cb">
+<div id="outline-container-org5746ddf" class="outline-3">
+<h3 id="org5746ddf">Example: Checking generated population</h3>
+<div class="outline-text-3" id="text-org5746ddf">
 <p>
 We can use <code>mapc</code> along with <code>print-chromosome-with-fitness</code> to beautifully print
 all of our generated specimen, and each chromosome's fitness. Here is an
@@ -552,7 +552,7 @@ example.
 </pre>
 </div>
 
-<pre class="example" id="orgb172aea">
+<pre class="example" id="orge5fcd6d">
 00000001010000010000000000000100 =&gt; 4
 01000000100100010000000000100000 =&gt; 5
 00000010110100000000000010000000 =&gt; 5
@@ -567,18 +567,18 @@ example.
 </div>
 </div>
 </div>
-<div id="outline-container-orgf096916" class="outline-2">
-<h2 id="orgf096916">Selection</h2>
-<div class="outline-text-2" id="text-orgf096916">
+<div id="outline-container-org5f80b3d" class="outline-2">
+<h2 id="org5f80b3d">Selection</h2>
+<div class="outline-text-2" id="text-org5f80b3d">
 <p>
 The selection phase is where the two fittest individuals are selected to pass on
 their genes to the next generation. This phase is automagically done on the
 <code>with-distinct-chromosome</code> macro.
 </p>
 </div>
-<div id="outline-container-orgcab5096" class="outline-3">
-<h3 id="orgcab5096">Example: Checking selected chromosomes</h3>
-<div class="outline-text-3" id="text-orgcab5096">
+<div id="outline-container-orgda9ee62" class="outline-3">
+<h3 id="orgda9ee62">Example: Checking selected chromosomes</h3>
+<div class="outline-text-3" id="text-orgda9ee62">
 <p>
 Using the same principle of printing the population, we can do the same with
 <code>*fittest*</code>, which is the variable storing the two fittest individuals. This time,
@@ -598,9 +598,9 @@ each one with the aid of <code>mapc</code> should do the trick.
 </div>
 </div>
 </div>
-<div id="outline-container-orgb0ab293" class="outline-2">
-<h2 id="orgb0ab293">Crossover (Breeding)</h2>
-<div class="outline-text-2" id="text-orgb0ab293">
+<div id="outline-container-orgb7be8ac" class="outline-2">
+<h2 id="orgb7be8ac">Crossover (Breeding)</h2>
+<div class="outline-text-2" id="text-orgb7be8ac">
 <p>
 The crossover process produces two new chromosomes. We generate a new individual
 by making the parents exchange their least significant bits. Each new value is,
@@ -653,9 +653,9 @@ size. If it does, then the individuals of least fitness are removed.
 </div>
 </div>
 </div>
-<div id="outline-container-org3196e00" class="outline-2">
-<h2 id="org3196e00">Mutation</h2>
-<div class="outline-text-2" id="text-org3196e00">
+<div id="outline-container-org9efc2d0" class="outline-2">
+<h2 id="org9efc2d0">Mutation</h2>
+<div class="outline-text-2" id="text-org9efc2d0">
 <p>
 To ensure population diversity and remove the chances of early convergence, we
 mutate some genes at a low rate. By picking a maximum of 16 genes, regardless of
@@ -680,9 +680,9 @@ probability): should the odds be on favor, the specified gene will suffer a
 </pre>
 </div>
 </div>
-<div id="outline-container-orgf0b31c6" class="outline-3">
-<h3 id="orgf0b31c6">Example: Testing the mutation algorithm</h3>
-<div class="outline-text-3" id="text-orgf0b31c6">
+<div id="outline-container-org7c03eac" class="outline-3">
+<h3 id="org7c03eac">Example: Testing the mutation algorithm</h3>
+<div class="outline-text-3" id="text-org7c03eac">
 <p>
 We can check whether this is working or not with a simple algorithm which
 generates a chromosome and its mutation; then, we just print them and see if
@@ -704,9 +704,9 @@ mutated gene here and there.
 </div>
 </div>
 </div>
-<div id="outline-container-org08c843e" class="outline-2">
-<h2 id="org08c843e">Crossover (Finalization)</h2>
-<div class="outline-text-2" id="text-org08c843e">
+<div id="outline-container-org7fdd1fe" class="outline-2">
+<h2 id="org7fdd1fe">Crossover (Finalization)</h2>
+<div class="outline-text-2" id="text-org7fdd1fe">
 <p>
 Now we define our actual crossover function. The crossover function takes into
 consideration both the breeding process and the mutation.
@@ -722,9 +722,9 @@ consideration both the breeding process and the mutation.
 </div>
 </div>
 </div>
-<div id="outline-container-orga647750" class="outline-2">
-<h2 id="orga647750">Convergence</h2>
-<div class="outline-text-2" id="text-orga647750">
+<div id="outline-container-org2752ce4" class="outline-2">
+<h2 id="org2752ce4">Convergence</h2>
+<div class="outline-text-2" id="text-org2752ce4">
 <p>
 We need a strategy to check if our population converged. For a genetic
 algorithm, a converged population usually means that we've reached a max
@@ -740,9 +740,9 @@ fitness greater or equal than the specified max fitness.
 </div>
 </div>
 </div>
-<div id="outline-container-org0360f47" class="outline-2">
-<h2 id="org0360f47">Debriefing and running the genetic algorithm</h2>
-<div class="outline-text-2" id="text-org0360f47">
+<div id="outline-container-org3bb7abe" class="outline-2">
+<h2 id="org3bb7abe">Debriefing and running the genetic algorithm</h2>
+<div class="outline-text-2" id="text-org3bb7abe">
 <p>
 Now we can create a proper loop which will execute the steps of our algorithm
 until the population converges.
@@ -770,15 +770,15 @@ until the population converges.
 </div>
 </div>
 </div>
-<div id="outline-container-org4fec7a1" class="outline-2">
-<h2 id="org4fec7a1">Conclusion</h2>
-<div class="outline-text-2" id="text-org4fec7a1">
+<div id="outline-container-org0d34a5f" class="outline-2">
+<h2 id="org0d34a5f">Conclusion</h2>
+<div class="outline-text-2" id="text-org0d34a5f">
 <p>
 With everything all sorted and done, we can test our algorithm at once. Here's
 one possible output when running the function <code>run-genetic-algorithm</code>:
 </p>
 
-<pre class="example" id="org066c8e1">
+<pre class="example" id="orgf800fce">
 Generation: 0
 Fittest:
 00010010010011110001000000000000

@@ -32,8 +32,8 @@
 <section id="sec-title-slide" data-background="./slide_06.gif"><p style="font-size:0.7em;opacity:0.6;">Lucas S. Vieira</p><br/><h2>Primeira Ferramenta</h2><br/><p style="font-size:0.85em;opacity:0.8;">Dando poderes ao agente</p><br/><p style="font-size:0.9em;color:#FFB033;">Guilda de IA</p>
 </section>
 <section>
-<section id="slide-org68fd4ec">
-<h2 id="org68fd4ec">Recap: Semana 06</h2>
+<section id="slide-orge9193cb">
+<h2 id="orge9193cb">Recap: Semana 06</h2>
 <ul>
 <li>Agente = LLM + <b>harness</b>: instruções, memória, input, output</li>
 <li>O histórico vai <b>inteiro</b> a cada chamada</li>
@@ -50,8 +50,8 @@
 </section>
 </section>
 <section>
-<section id="slide-org8fe6d84">
-<h2 id="org8fe6d84">O problema do LLM puro</h2>
+<section id="slide-orgb71ca2e">
+<h2 id="orgb71ca2e">O problema do LLM puro</h2>
 <p>
 LLMs são modelos de linguagem. Eles <b>preveem</b> texto, não calculam.
 </p>
@@ -69,8 +69,8 @@ Pode acertar, pode errar.
 </section>
 </section>
 <section>
-<section id="slide-org96da7a0">
-<h2 id="org96da7a0">A solução: ferramentas</h2>
+<section id="slide-orgd3c6715">
+<h2 id="orgd3c6715">A solução: ferramentas</h2>
 <p>
 Ferramenta = função Python que o agente pode chamar.
 </p>
@@ -79,8 +79,8 @@ Ferramenta = função Python que o agente pode chamar.
 <a href="https://colab.research.google.com/github/luksamuk/guilda-ia/blob/main/notebooks/aula06_primeira_ferramenta_colab.ipynb">📓 Colab</a>
 </p>
 </section>
-<section id="slide-orgc3a51ac">
-<h3 id="orgc3a51ac">Como funciona:</h3>
+<section id="slide-orgd8198ad">
+<h3 id="orgd8198ad">Como funciona:</h3>
 <ol>
 <li>O LLM recebe a descrição das ferramentas disponíveis</li>
 <li>Analisa a pergunta</li>
@@ -93,8 +93,8 @@ Ferramenta = função Python que o agente pode chamar.
 </section>
 </section>
 <section>
-<section id="slide-org87fee27">
-<h2 id="org87fee27">Exemplo: calculadora</h2>
+<section id="slide-orge2ae090">
+<h2 id="orge2ae090">Exemplo: calculadora</h2>
 <div class="org-src-container">
 
 <pre   ><code class="python" >@tool
@@ -116,8 +116,8 @@ Parâmetros nomeados: seguro e simples. Sem <code>eval</code>, sem parsing.
 </section>
 </section>
 <section>
-<section id="slide-org6c3f973">
-<h2 id="org6c3f973">Exemplo: tamanho de palavra</h2>
+<section id="slide-org5c908e3">
+<h2 id="org5c908e3">Exemplo: tamanho de palavra</h2>
 <div class="org-src-container">
 
 <pre   ><code class="python" >@tool
@@ -132,8 +132,8 @@ def get_word_length(word: str) -&gt; int:
 </section>
 </section>
 <section>
-<section id="slide-org40bbc27">
-<h2 id="org40bbc27">O segredo: descrição clara</h2>
+<section id="slide-org1b916e3">
+<h2 id="org1b916e3">O segredo: descrição clara</h2>
 <p>
 O modelo decide baseado na descrição.
 </p>
@@ -152,7 +152,7 @@ O modelo decide baseado na descrição.
 </p>
 
 </section>
-<section id="slide-org40bbc27-split">
+<section id="slide-org1b916e3-split">
 <p>
 <b>Descrição boa:</b>
 </p>
@@ -168,8 +168,8 @@ O modelo decide baseado na descrição.
 </section>
 </section>
 <section>
-<section id="slide-orgc390bfd">
-<h2 id="orgc390bfd">@tool: Pydantic resolve o parsing</h2>
+<section id="slide-orgd5363d3">
+<h2 id="orgd5363d3">@tool: Pydantic resolve o parsing</h2>
 <ul>
 <li class="fragment appear"><code>@tool</code> gera o schema JSON automaticamente</li>
 <li class="fragment appear">Pydantic valida e converte os tipos</li>
@@ -179,7 +179,7 @@ O modelo decide baseado na descrição.
 </ul>
 
 </section>
-<section id="slide-orgc390bfd-split">
+<section id="slide-orgd5363d3-split">
 
 <p>
 Sem <code>@tool</code>:
@@ -202,8 +202,8 @@ Com <code>@tool</code>:
 </section>
 </section>
 <section>
-<section id="slide-org49a651e">
-<h2 id="org49a651e">O ciclo da ferramenta</h2>
+<section id="slide-org08a97ed">
+<h2 id="org08a97ed">O ciclo da ferramenta</h2>
 <div style="text-align:center;">
 <img src="/pages/guilda-ia/img/ciclo-ferramenta-v2.svg" style="max-width:70%;max-height:58vh;" />
 </div>
@@ -219,8 +219,8 @@ Com <code>@tool</code>:
 </section>
 </section>
 <section>
-<section id="slide-org0b9531a">
-<h2 id="org0b9531a">O ciclo manual: <code>bind_tools</code></h2>
+<section id="slide-org5571c40">
+<h2 id="org5571c40">O ciclo manual: <code>bind_tools</code></h2>
 <ol style="font-size:0.6em;">
 <li><code>invoke</code> → LLM <b>decide</b> (retorna <code>tool_calls</code>, não executa)</li>
 <li>Você executa a ferramenta com os argumentos</li>
@@ -229,7 +229,7 @@ Com <code>@tool</code>:
 </ol>
 
 </section>
-<section id="slide-org0b9531a-split">
+<section id="slide-org5571c40-split">
 
 <p>
 Passo 1 — o LLM decide:
@@ -251,7 +251,7 @@ pprint(resposta.tool_calls)
 </p>
 
 </section>
-<section id="slide-org0b9531a-split">
+<section id="slide-org5571c40-split">
 
 <p>
 Passo 2 — você executa:
@@ -282,8 +282,8 @@ resposta_final = llm_com_ferramentas.invoke(mensagens)
 </section>
 </section>
 <section>
-<section id="slide-orgeff737f">
-<h2 id="orgeff737f">ReAct se completa</h2>
+<section id="slide-orgd790fa4">
+<h2 id="orgd790fa4">ReAct se completa</h2>
 <p>
 O ciclo manual <b>é</b> ReAct em ação:
 </p>
@@ -302,8 +302,8 @@ O ciclo manual <b>é</b> ReAct em ação:
 </section>
 </section>
 <section>
-<section id="slide-orgf37edb5">
-<h2 id="orgf37edb5">E quando precisa de duas?</h2>
+<section id="slide-org2f66338">
+<h2 id="org2f66338">E quando precisa de duas?</h2>
 <p>
 "Quanto é 10 mais 100 vezes 3?" não é uma conta só:
 </p>
@@ -319,7 +319,7 @@ O modelo pede <b>a primeira</b>, recebe o resultado, e aí pede <b>a segunda</b>
 </p>
 
 </section>
-<section id="slide-orgf37edb5-split">
+<section id="slide-org2f66338-split">
 
 <p>
 O ciclo <b>repete</b> até ele ter tudo que precisa:
@@ -339,8 +339,8 @@ Sem esse laço, a resposta final chega <b>vazia</b> — ele ainda está pedindo 
 </section>
 </section>
 <section>
-<section id="slide-orgb577bb5">
-<h2 id="orgb577bb5">O ciclo automático: <code>create_agent</code></h2>
+<section id="slide-org474d335">
+<h2 id="org474d335">O ciclo automático: <code>create_agent</code></h2>
 <p>
 O ciclo manual é bom pra entender. Na prática:
 </p>
@@ -363,8 +363,8 @@ Uma linha. Decide, executa, responde — tudo automático.
 </section>
 </section>
 <section>
-<section id="slide-org0697869" data-background="./slide_06.gif">
-<h2 id="org0697869">Para lembrar</h2>
+<section id="slide-orgd300ca9" data-background="./slide_06.gif">
+<h2 id="orgd300ca9">Para lembrar</h2>
 <blockquote >
 <p>
 "Ferramenta transforma conversa em ação."
@@ -383,8 +383,8 @@ LLM puro: só fala. Agente com ferramenta: fala <b>e faz</b>.
 </section>
 </section>
 <section>
-<section id="slide-orgcd10dfd">
-<h2 id="orgcd10dfd">Para a próxima aula</h2>
+<section id="slide-orge496bfc">
+<h2 id="orge496bfc">Para a próxima aula</h2>
 <ul>
 <li>Ter um modelo local rodando (Ollama ou llama-swap)</li>
 <li><b>Próxima aula:</b> Ferramentas múltiplas! O agente escolhe entre várias e encadeia mais de uma na mesma pergunta.</li>
@@ -393,8 +393,8 @@ LLM puro: só fala. Agente com ferramenta: fala <b>e faz</b>.
 </section>
 </section>
 <section>
-<section id="slide-org914be4f" data-background="./slide_06.gif">
-<h2 id="org914be4f">Perguntas?</h2>
+<section id="slide-org5a1a30b" data-background="./slide_06.gif">
+<h2 id="org5a1a30b">Perguntas?</h2>
 </section>
 </section>
 </div>

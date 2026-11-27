@@ -31,8 +31,8 @@
 <section id="sec-title-slide" data-background="./slide_10.gif"><p style="font-size:0.7em;opacity:0.6;">Lucas S. Vieira</p><br/><h2>Fine-Tuning: Moldando Modelos</h2><br/><p style="font-size:0.85em;opacity:0.8;">LoRA, quantização e datasets — na RTX 3050 de 6GB</p><br/><p style="font-size:0.9em;color:#FFB033;">Guilda de IA</p>
 </section>
 <section>
-<section id="slide-orgb5dc5c3">
-<h2 id="orgb5dc5c3">Recap: Semana 09</h2>
+<section id="slide-org175fa14">
+<h2 id="org175fa14">Recap: Semana 09</h2>
 <ul>
 <li>Embeddings e similaridade: RAG injeta conhecimento no contexto</li>
 
@@ -46,8 +46,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-org6e42560">
-<h2 id="org6e42560">No radar (pincelada; não entram hoje)</h2>
+<section id="slide-orgb201ee7">
+<h2 id="orgb201ee7">No radar (pincelada; não entram hoje)</h2>
 <ul>
 <li>WSP/WSR (nov): LLMs lendo pesos e prevendo efeitos de edits</li>
 <li>Plato's Key (25/11): troca o encoder 32B do H3 por um 2B</li>
@@ -57,8 +57,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-org0dd7169">
-<h2 id="org0dd7169">O que é fine-tuning</h2>
+<section id="slide-org4842157">
+<h2 id="org4842157">O que é fine-tuning</h2>
 <ul>
 <li>Continuar o treino com SEUS dados</li>
 <li>Os pesos mudam; adapters são trocáveis</li>
@@ -68,8 +68,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-org59c53ca">
-<h2 id="org59c53ca">O espectro</h2>
+<section id="slide-orgb5752e9">
+<h2 id="orgb5752e9">O espectro</h2>
 <ul>
 <li>Prompt: barato, efêmero</li>
 <li>RAG: conhecimento fresco no contexto</li>
@@ -80,8 +80,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-org8af0443">
-<h2 id="org8af0443">Pré-treino vs pós-treino</h2>
+<section id="slide-orgefff6f3">
+<h2 id="orgefff6f3">Pré-treino vs pós-treino</h2>
 <ul>
 <li>Pré-treino: próximo token, meses de GPU</li>
 <li>Pós-treino: SFT e RLHF — o modelo aprende a se comportar</li>
@@ -91,8 +91,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-orgb500ef9">
-<h2 id="orgb500ef9">Formatos: safetensors e GGUF</h2>
+<section id="slide-orgb5fbe66">
+<h2 id="orgb5fbe66">Formatos: safetensors e GGUF</h2>
 <ul>
 <li>Safetensors: pesos crus (F16/BF16) do mundo HuggingFace</li>
 <li>GGUF: contêiner do llama.cpp; quantização é escolha de representação</li>
@@ -103,8 +103,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-org3f4bb07">
-<h2 id="org3f4bb07">LoRA: o truque</h2>
+<section id="slide-org07164a8">
+<h2 id="org07164a8">LoRA: o truque</h2>
 <ul>
 <li>Congela os pesos originais (W); o treino aprende só A e B</li>
 <li>A e B = o "arquivo de ajuste": poucos % dos parâmetros</li>
@@ -113,18 +113,18 @@ O prompt pede, o RAG informa, o LoRA transforma.
 
 </ul>
 </section>
-<section id="slide-org6231999">
-<h3 id="org6231999">Diagrama LoRA</h3>
+<section id="slide-org910a48d">
+<h3 id="org910a48d">Diagrama LoRA</h3>
 
-<div id="org856b0fd" class="figure">
+<div id="org91f0a63" class="figure">
 <p><img src="./lora-diagram.svg" alt="Diagrama LoRA" class="org-svg" height="420px;" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-org26e3610">
-<h2 id="org26e3610">Caso: LoRA em vídeo — o duelo</h2>
+<section id="slide-org9014c22">
+<h2 id="org9014c22">Caso: LoRA em vídeo — o duelo</h2>
 <ul>
 <li>Par publicado: clip base x clip com stack (5,3s, story cropado)</li>
 <li>ANTES: zero LoRA — física de marshmallow</li>
@@ -132,15 +132,15 @@ O prompt pede, o RAG informa, o LoRA transforma.
 
 </ul>
 </section>
-<section id="slide-orgfa7ebc5">
-<h3 id="orgfa7ebc5">Antes / depois</h3>
+<section id="slide-org6a69165">
+<h3 id="org6a69165">Antes / depois</h3>
 <div style="display:flex; gap:12px;">
 <div style="flex:1; text-align:center;"><video width="620" controls preload="metadata"><source src="09-duelo-sem-lora.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><p style="font-size:0.8em;color:#aaa;">SEM LoRA</p></div>
 <div style="flex:1; text-align:center;"><video width="620" controls preload="metadata"><source src="09-duelo-com-lora.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><p style="font-size:0.8em;color:#aaa;">COM LoRA (stack KinetiX)</p></div>
 </div>
 </section>
-<section id="slide-org0ef96a1">
-<h3 id="org0ef96a1">Os dois controles do A/B</h3>
+<section id="slide-org660175f">
+<h3 id="org660175f">Os dois controles do A/B</h3>
 <ul>
 <li><code>weapon_speed</code> @0.7 — o clock dos swings</li>
 <li><code>kinetic_chain</code> @0.8 — força no impacto (recoil e stagger)</li>
@@ -153,8 +153,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-orgb62030d">
-<h2 id="orgb62030d">Dataset: o ingrediente de verdade</h2>
+<section id="slide-orgee1d4e9">
+<h2 id="orgee1d4e9">Dataset: o ingrediente de verdade</h2>
 <ul>
 <li>JSONL conversacional: user pergunta, assistant responde</li>
 <li>Real (HaGRID) vs sintético (voice lines)</li>
@@ -164,8 +164,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-org673b1aa">
-<h2 id="org673b1aa">Caso: hand tracking (LFM2.5-VL-450M)</h2>
+<section id="slide-org53a999b">
+<h2 id="org53a999b">Caso: hand tracking (LFM2.5-VL-450M)</h2>
 <ul>
 <li>16.323 imagens, ~30% negativos, resposta vazia <code>[]</code></li>
 <li>Duas mãos oversampled x2</li>
@@ -175,8 +175,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-orgf5b7257">
-<h2 id="orgf5b7257">Caso: portal cores (LFM2.5-350M)</h2>
+<section id="slide-org59e75ae">
+<h2 id="org59e75ae">Caso: portal cores (LFM2.5-350M)</h2>
 <ul>
 <li>Voice lines → dataset sintético, 3 cores</li>
 <li>Rank 16, alpha 32, epochs 5, minutos de treino</li>
@@ -186,8 +186,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-orgffc91b9">
-<h2 id="orgffc91b9">Quando NÃO fazer fine-tuning</h2>
+<section id="slide-orgcf82775">
+<h2 id="orgcf82775">Quando NÃO fazer fine-tuning</h2>
 <ul>
 <li>RAG resolve? Prompt resolve?</li>
 <li>Cada iteração é um novo treino</li>
@@ -197,8 +197,8 @@ O prompt pede, o RAG informa, o LoRA transforma.
 </section>
 </section>
 <section>
-<section id="slide-orga5936eb">
-<h2 id="orga5936eb">Recap</h2>
+<section id="slide-org26c2c34">
+<h2 id="org26c2c34">Recap</h2>
 <ul>
 <li>Pesos congelados + desvio aprendido = LoRA</li>
 <li>Adapter pequeno, modelo base intacto</li>

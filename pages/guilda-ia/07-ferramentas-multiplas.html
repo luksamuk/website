@@ -231,9 +231,9 @@ Material didático do curso de IA Generativa da Guilda de IA">
 <div id="nav-wrapper"><nav id="site-nav"><a href="/"><i class="fa-solid fa-house"></i> Home</a> <a href="/pages/about.html"><i class="fa-solid fa-user"></i> About</a> <a href="/pages/games.html"><i class="fa-solid fa-gamepad"></i> Games</a> <a href="/pages/portfolio.html"><i class="fa-solid fa-briefcase"></i> Portfolio</a> <a href="/pages/learn.html"><i class="fa-solid fa-book-open"></i> Learn</a> <a href="/pages/talks-index.html"><i class="fa-solid fa-chalkboard-user"></i> Talks</a> <a href="/pages/blog.html"><i class="fa-solid fa-rss"></i> Blog</a> <button id="theme-selector" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button></nav><h1 class="site-title"><a href="/">The Alchemist's Hideout</a></h1></div><h1 class="title">Múltiplas Ferramentas e MCP: O Agente Se Expande</h1>
 </div>
 <div id="content" class="content">
-<div id="outline-container-orge25f72e" class="outline-2">
-<h2 id="orge25f72e">De uma ferramenta para várias</h2>
-<div class="outline-text-2" id="text-orge25f72e">
+<div id="outline-container-org89740f3" class="outline-2">
+<h2 id="org89740f3">De uma ferramenta para várias</h2>
+<div class="outline-text-2" id="text-org89740f3">
 <p>
 Na <a href="./06-primeira-ferramenta.html">semana passada</a> o agente ganhou a primeira ferramenta: <code>@tool</code> com Pydantic validando os argumentos, descrição clara decidindo o resto, e o ciclo ReAct girando na mão (<code>bind_tools</code>) e no automático (<code>create_agent</code>). E prometemos: o <code>ainvoke</code> assíncrono ia aparecer — hoje ele aparece.
 </p>
@@ -243,9 +243,9 @@ Hoje o repertório expande em três direções: o agente passa a <b>escolher</b>
 </p>
 </div>
 </div>
-<div id="outline-container-org98c8a47" class="outline-2">
-<h2 id="org98c8a47">Chamadas encadeadas</h2>
-<div class="outline-text-2" id="text-org98c8a47">
+<div id="outline-container-org7a3049a" class="outline-2">
+<h2 id="org7a3049a">Chamadas encadeadas</h2>
+<div class="outline-text-2" id="text-org7a3049a">
 <p>
 Na semana passada, o agente usava uma ferramenta por vez. Mas e quando a pergunta precisa de <b>duas ou mais</b>?
 </p>
@@ -282,16 +282,16 @@ O agente decide sozinho: preciso de duas chamadas a <code>calculate</code>? Ent�
 </p>
 </div>
 </div>
-<div id="outline-container-org9387cd1" class="outline-2">
-<h2 id="org9387cd1">O problema das descrições vagas</h2>
-<div class="outline-text-2" id="text-org9387cd1">
+<div id="outline-container-org8d2df33" class="outline-2">
+<h2 id="org8d2df33">O problema das descrições vagas</h2>
+<div class="outline-text-2" id="text-org8d2df33">
 <p>
 Se duas ferramentas parecem fazer a mesma coisa, o modelo confunde.
 </p>
 </div>
-<div id="outline-container-org2cb7c01" class="outline-3">
-<h3 id="org2cb7c01">Exemplo de conflito:</h3>
-<div class="outline-text-3" id="text-org2cb7c01">
+<div id="outline-container-orge853901" class="outline-3">
+<h3 id="orge853901">Exemplo de conflito:</h3>
+<div class="outline-text-3" id="text-orge853901">
 <div class="org-src-container">
 <pre class="src src-python"><span class="org-type">@tool</span>
 <span class="org-keyword">def</span> <span class="org-function-name">search_wiki</span>(query: <span class="org-builtin">str</span>) <span class="org-operator">-&gt;</span> <span class="org-builtin">str</span>:
@@ -310,9 +310,9 @@ Duas ferramentas com a mesma descrição genérica. O LLM não sabe qual usar.
 </p>
 </div>
 </div>
-<div id="outline-container-org398dc75" class="outline-3">
-<h3 id="org398dc75">Solução: descrições específicas</h3>
-<div class="outline-text-3" id="text-org398dc75">
+<div id="outline-container-orgaf87384" class="outline-3">
+<h3 id="orgaf87384">Solução: descrições específicas</h3>
+<div class="outline-text-3" id="text-orgaf87384">
 <div class="org-src-container">
 <pre class="src src-python"><span class="org-type">@tool</span>
 <span class="org-keyword">def</span> <span class="org-function-name">search_wiki</span>(query: <span class="org-builtin">str</span>) <span class="org-operator">-&gt;</span> <span class="org-builtin">str</span>:
@@ -335,20 +335,20 @@ Agora o modelo distingue: fato histórico → <code>search_wiki</code>, notícia
 </p>
 </div>
 </div>
-<div id="outline-container-orgb5973e2" class="outline-3">
-<h3 id="orgb5973e2">Regra prática: cada ferramenta precisa de uma descrição exclusiva que explique <b>quando</b> usar.</h3>
+<div id="outline-container-org6f941a4" class="outline-3">
+<h3 id="org6f941a4">Regra prática: cada ferramenta precisa de uma descrição exclusiva que explique <b>quando</b> usar.</h3>
 </div>
 </div>
-<div id="outline-container-org02e9f71" class="outline-2">
-<h2 id="org02e9f71">Debug de ferramentas</h2>
-<div class="outline-text-2" id="text-org02e9f71">
+<div id="outline-container-orgcbcdf24" class="outline-2">
+<h2 id="orgcbcdf24">Debug de ferramentas</h2>
+<div class="outline-text-2" id="text-orgcbcdf24">
 <p>
 O LLM nem sempre acerta. Eis os problemas mais comuns e como resolver.
 </p>
 </div>
-<div id="outline-container-orgb846d02" class="outline-3">
-<h3 id="orgb846d02">Problema 1: LLM chama a ferramenta errada</h3>
-<div class="outline-text-3" id="text-orgb846d02">
+<div id="outline-container-orgad286cd" class="outline-3">
+<h3 id="orgad286cd">Problema 1: LLM chama a ferramenta errada</h3>
+<div class="outline-text-3" id="text-orgad286cd">
 <p>
 Pergunta: "Que horas são?"
 LLM chama: <code>calculate</code> em vez de <code>get_time</code>
@@ -379,9 +379,9 @@ LLM chama: <code>calculate</code> em vez de <code>get_time</code>
 </div>
 </div>
 </div>
-<div id="outline-container-orgccb0891" class="outline-3">
-<h3 id="orgccb0891">Problema 2: argumentos errados</h3>
-<div class="outline-text-3" id="text-orgccb0891">
+<div id="outline-container-org077f13c" class="outline-3">
+<h3 id="org077f13c">Problema 2: argumentos errados</h3>
+<div class="outline-text-3" id="text-org077f13c">
 <p>
 LLM manda: <code>calculate(a=234, b=987, operation</code>"234 vezes 987")=
 Esperado: <code>operation</code> deve ser <code>"multiply"</code>, não <code>"234 vezes 987"</code>
@@ -410,9 +410,9 @@ Esperado: <code>operation</code> deve ser <code>"multiply"</code>, não <code>"2
 </div>
 </div>
 </div>
-<div id="outline-container-orgd6ce17f" class="outline-3">
-<h3 id="orgd6ce17f">Problema 3: ValidationError</h3>
-<div class="outline-text-3" id="text-orgd6ce17f">
+<div id="outline-container-orgc5afe3d" class="outline-3">
+<h3 id="orgc5afe3d">Problema 3: ValidationError</h3>
+<div class="outline-text-3" id="text-orgc5afe3d">
 <p>
 Se o LLM manda um argumento com tipo errado (ex: passar texto onde espera número), Pydantic gera um <b>ValidationError</b> com contexto claro.
 </p>
@@ -429,9 +429,9 @@ Isso é <b>bom</b> — o agente recebe o erro e pode corrigir. Mas se acontece m
 </div>
 </div>
 </div>
-<div id="outline-container-org809d98f" class="outline-2">
-<h2 id="org809d98f">Ferramentas externas via MCP</h2>
-<div class="outline-text-2" id="text-org809d98f">
+<div id="outline-container-orgbc430bc" class="outline-2">
+<h2 id="orgbc430bc">Ferramentas externas via MCP</h2>
+<div class="outline-text-2" id="text-orgbc430bc">
 <p>
 Até agora, você escreveu as ferramentas. Mas e se <b>outra pessoa</b> escreveu a ferramenta e você só quer usar?
 </p>
@@ -440,9 +440,9 @@ Até agora, você escreveu as ferramentas. Mas e se <b>outra pessoa</b> escreveu
 O <b>MCP</b> (Model Context Protocol) é um protocolo padrão para ferramentas. Pense nele como o HTTP das ferramentas de IA — assim como HTTP padronizou a web, MCP padroniza como ferramentas se conectam a agentes.
 </p>
 </div>
-<div id="outline-container-orgaa47e8c" class="outline-3">
-<h3 id="orgaa47e8c">Conceito</h3>
-<div class="outline-text-3" id="text-orgaa47e8c">
+<div id="outline-container-orgdde6605" class="outline-3">
+<h3 id="orgdde6605">Conceito</h3>
+<div class="outline-text-3" id="text-orgdde6605">
 <p>
 <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> (criado pela Anthropic, open-source):
 </p>
@@ -457,9 +457,9 @@ Na semana passada (S07), você escreveu as ferramentas com <code>@tool</code>. H
 </p>
 </div>
 </div>
-<div id="outline-container-orga64fc42" class="outline-3">
-<h3 id="orga64fc42">Servidor MCP com FastMCP</h3>
-<div class="outline-text-3" id="text-orga64fc42">
+<div id="outline-container-orgce16507" class="outline-3">
+<h3 id="orgce16507">Servidor MCP com FastMCP</h3>
+<div class="outline-text-3" id="text-orgce16507">
 <p>
 Vamos criar um servidor MCP simples — depois vamos consumi-lo como cliente.
 </p>
@@ -494,9 +494,9 @@ O servidor usa <code>transport="stdio"</code> — roda no mesmo processo, sem se
 </p>
 </div>
 </div>
-<div id="outline-container-org1f821f1" class="outline-3">
-<h3 id="org1f821f1">Cliente: consumindo MCP no LangChain</h3>
-<div class="outline-text-3" id="text-org1f821f1">
+<div id="outline-container-org27959c3" class="outline-3">
+<h3 id="org27959c3">Cliente: consumindo MCP no LangChain</h3>
+<div class="outline-text-3" id="text-org27959c3">
 <p>
 Instale: <code>pip install langchain-mcp-adapters</code>
 </p>
@@ -542,9 +542,9 @@ O que aconteceu:
 </ol>
 </div>
 </div>
-<div id="outline-container-org675aa71" class="outline-3">
-<h3 id="org675aa71">Servidor MCP remoto (HTTP)</h3>
-<div class="outline-text-3" id="text-org675aa71">
+<div id="outline-container-org18db998" class="outline-3">
+<h3 id="org18db998">Servidor MCP remoto (HTTP)</h3>
+<div class="outline-text-3" id="text-org18db998">
 <p>
 O exemplo acima usa <code>transport="stdio"</code> — o cliente spawn o servidor localmente. Mas o MCP também suporta transporte HTTP, permitindo conectar a servidores remotos.
 </p>
@@ -579,9 +579,9 @@ O código do servidor é quase idêntico: a porta fica explícita no <code>FastM
 </p>
 </div>
 </div>
-<div id="outline-container-org396a44c" class="outline-3">
-<h3 id="org396a44c">Cliente remoto (HTTP)</h3>
-<div class="outline-text-3" id="text-org396a44c">
+<div id="outline-container-orge1eacd0" class="outline-3">
+<h3 id="orge1eacd0">Cliente remoto (HTTP)</h3>
+<div class="outline-text-3" id="text-orge1eacd0">
 <p>
 No cliente, em vez de <code>stdio_client</code>, usamos <code>streamablehttp_client</code> com uma URL:
 </p>
@@ -609,9 +609,9 @@ A API do agente é idêntica. A única diferença é <b>como</b> o cliente se co
 </p>
 </div>
 </div>
-<div id="outline-container-org90432b4" class="outline-3">
-<h3 id="org90432b4">Cliente com auth (headers)</h3>
-<div class="outline-text-3" id="text-org90432b4">
+<div id="outline-container-orgd311aab" class="outline-3">
+<h3 id="orgd311aab">Cliente com auth (headers)</h3>
+<div class="outline-text-3" id="text-orgd311aab">
 <p>
 Servidores que exigem token pedem o header <code>Authorization</code> no cliente. Caso real: o SearXNG rodando no Raspberry Pi da rede local — o token vai no <code>headers</code> e o resto do cliente não muda:
 </p>
@@ -636,9 +636,9 @@ Servidores que exigem token pedem o header <code>Authorization</code> no cliente
 </p>
 </div>
 </div>
-<div id="outline-container-orgac9a611" class="outline-3">
-<h3 id="orgac9a611">S07 vs S08 — resumo</h3>
-<div class="outline-text-3" id="text-orgac9a611">
+<div id="outline-container-org5d8ecea" class="outline-3">
+<h3 id="org5d8ecea">S07 vs S08 — resumo</h3>
+<div class="outline-text-3" id="text-org5d8ecea">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -680,9 +680,9 @@ O agente não sabe a diferença. Pra ele, ferramenta é ferramenta.
 </div>
 </div>
 </div>
-<div id="outline-container-orga6fc5e0" class="outline-2">
-<h2 id="orga6fc5e0">Múltiplos servidores MCP</h2>
-<div class="outline-text-2" id="text-orga6fc5e0">
+<div id="outline-container-orge73e74e" class="outline-2">
+<h2 id="orge73e74e">Múltiplos servidores MCP</h2>
+<div class="outline-text-2" id="text-orge73e74e">
 <p>
 Você pode conectar vários servidores MCP ao mesmo agente, com <code>AsyncExitStack</code>:
 </p>
@@ -735,13 +735,13 @@ Isso é poderoso: você monta um agente combinando ferramentas de <b>fontes dife
 </p>
 </div>
 </div>
-<div id="outline-container-org51d115d" class="outline-2">
-<h2 id="org51d115d">Referências Importantes</h2>
-<div class="outline-text-2" id="text-org51d115d">
+<div id="outline-container-orge9fea10" class="outline-2">
+<h2 id="orge9fea10">Referências Importantes</h2>
+<div class="outline-text-2" id="text-orge9fea10">
 </div>
-<div id="outline-container-orgd728acd" class="outline-3">
-<h3 id="orgd728acd">Paper: Gorilla</h3>
-<div class="outline-text-3" id="text-orgd728acd">
+<div id="outline-container-org95abfe3" class="outline-3">
+<h3 id="org95abfe3">Paper: Gorilla</h3>
+<div class="outline-text-3" id="text-org95abfe3">
 <p>
 <b>Título:</b> "Gorilla: Large Language Model Connected to Massive APIs"
 <b>Autores:</b> Shishir Patil, Tianjun Zhang, Xin Wang, Joseph E. Gonzalez
@@ -750,9 +750,9 @@ Isso é poderoso: você monta um agente combinando ferramentas de <b>fontes dife
 </p>
 </div>
 </div>
-<div id="outline-container-org2664a4f" class="outline-3">
-<h3 id="org2664a4f">Paper: ReAct</h3>
-<div class="outline-text-3" id="text-org2664a4f">
+<div id="outline-container-org8b50592" class="outline-3">
+<h3 id="org8b50592">Paper: ReAct</h3>
+<div class="outline-text-3" id="text-org8b50592">
 <p>
 <b>Título:</b> "ReAct: Synergistic Reasoning and Acting in Language Models"
 <b>Autores:</b> Shunyu Yao, et al.
@@ -761,9 +761,9 @@ Isso é poderoso: você monta um agente combinando ferramentas de <b>fontes dife
 </p>
 </div>
 </div>
-<div id="outline-container-org805fb76" class="outline-3">
-<h3 id="org805fb76">MCP — Model Context Protocol</h3>
-<div class="outline-text-3" id="text-org805fb76">
+<div id="outline-container-org7f91692" class="outline-3">
+<h3 id="org7f91692">MCP — Model Context Protocol</h3>
+<div class="outline-text-3" id="text-org7f91692">
 <p>
 <b>Site:</b> <a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>
 <b>Biblioteca:</b> <code>langchain-mcp-adapters</code> v0.2.2 (MIT, Mar 2026)
@@ -772,18 +772,18 @@ Isso é poderoso: você monta um agente combinando ferramentas de <b>fontes dife
 </div>
 </div>
 </div>
-<div id="outline-container-org4645cd7" class="outline-2">
-<h2 id="org4645cd7">Exercícios Práticos</h2>
-<div class="outline-text-2" id="text-org4645cd7">
+<div id="outline-container-org3881d13" class="outline-2">
+<h2 id="org3881d13">Exercícios Práticos</h2>
+<div class="outline-text-2" id="text-org3881d13">
 </div>
-<div id="outline-container-org8f16ff5" class="outline-3">
-<h3 id="org8f16ff5">Exercício 1: Descrições em Conflito</h3>
-<div class="outline-text-3" id="text-org8f16ff5">
+<div id="outline-container-orgc1bf643" class="outline-3">
+<h3 id="orgc1bf643">Exercício 1: Descrições em Conflito</h3>
+<div class="outline-text-3" id="text-orgc1bf643">
 <p>
 Crie duas ferramentas com descrições parecidas e teste o que acontece. Depois, corrija as descrições e veja a diferença.
 </p>
 
-<div class="DETAILS" id="org47cce04">
+<div class="DETAILS" id="orgda45ee5">
 <p>
 📝 Gabarito
 </p>
@@ -827,9 +827,9 @@ Crie duas ferramentas com descrições parecidas e teste o que acontece. Depois,
 </div>
 </div>
 </div>
-<div id="outline-container-org1d3cb63" class="outline-3">
-<h3 id="org1d3cb63">Exercício 2: Debug de Descrição</h3>
-<div class="outline-text-3" id="text-org1d3cb63">
+<div id="outline-container-org5c47c93" class="outline-3">
+<h3 id="org5c47c93">Exercício 2: Debug de Descrição</h3>
+<div class="outline-text-3" id="text-org5c47c93">
 <p>
 O agente abaixo chama a ferramenta errada. Corrija a descrição.
 </p>
@@ -854,7 +854,7 @@ O agente abaixo chama a ferramenta errada. Corrija a descrição.
 </pre>
 </div>
 
-<div class="DETAILS" id="org301c02f">
+<div class="DETAILS" id="orgb450b53">
 <p>
 📝 Gabarito
 </p>
@@ -888,14 +888,14 @@ O agente abaixo chama a ferramenta errada. Corrija a descrição.
 </div>
 </div>
 </div>
-<div id="outline-container-org613e9b4" class="outline-3">
-<h3 id="org613e9b4">Exercício 3: Servidor MCP</h3>
-<div class="outline-text-3" id="text-org613e9b4">
+<div id="outline-container-org8d62d6b" class="outline-3">
+<h3 id="org8d62d6b">Exercício 3: Servidor MCP</h3>
+<div class="outline-text-3" id="text-org8d62d6b">
 <p>
 Crie um servidor MCP com uma ferramenta <code>reverse_string</code> que inverte uma string, depois escreva um cliente que a consome.
 </p>
 
-<div class="DETAILS" id="orgf5e0088">
+<div class="DETAILS" id="orgefff614">
 <p>
 📝 Gabarito
 </p>
@@ -960,14 +960,14 @@ Cliente:
 </div>
 </div>
 </div>
-<div id="outline-container-org2798422" class="outline-3">
-<h3 id="org2798422">Exercício 4: Agente com Ferramentas Mistas</h3>
-<div class="outline-text-3" id="text-org2798422">
+<div id="outline-container-orgf2dffd9" class="outline-3">
+<h3 id="orgf2dffd9">Exercício 4: Agente com Ferramentas Mistas</h3>
+<div class="outline-text-3" id="text-orgf2dffd9">
 <p>
 Combine duas ferramentas <code>@tool</code> (que você escreveu) com ferramentas MCP de um servidor externo em um único agente.
 </p>
 
-<div class="DETAILS" id="org75c4546">
+<div class="DETAILS" id="orgb7643eb">
 <p>
 📝 Gabarito
 </p>
@@ -1031,9 +1031,9 @@ Combine duas ferramentas <code>@tool</code> (que você escreveu) com ferramentas
 </div>
 </div>
 </div>
-<div id="outline-container-orgae4b5f7" class="outline-2">
-<h2 id="orgae4b5f7">Próxima Aula</h2>
-<div class="outline-text-2" id="text-orgae4b5f7">
+<div id="outline-container-org8242f29" class="outline-2">
+<h2 id="org8242f29">Próxima Aula</h2>
+<div class="outline-text-2" id="text-org8242f29">
 <p>
 Semana 09 (13/11): <b>Embeddings, Similaridade e RAG</b> — hoje o agente ganhou ferramentas de todo tipo, inclusive escritas por outra pessoa, via MCP. Na próxima ele aprende a <b>buscar</b> informação relevante em documentos: embeddings, similaridade e o RAG de verdade.</p>
 </div>
