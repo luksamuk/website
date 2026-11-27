@@ -38,6 +38,7 @@ cp src/slides/*.js docs/slides/ 2>/dev/null || true
 cp src/slides/*.css docs/slides/ 2>/dev/null || true
 cp src/slides/*.mp4 docs/slides/ 2>/dev/null || true
 cp src/slides/*.mp3 docs/slides/ 2>/dev/null || true
+cp src/slides/*.svg docs/slides/ 2>/dev/null || true
 
 cp -r static docs/
 
